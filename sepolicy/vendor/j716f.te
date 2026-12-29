@@ -1,0 +1,148 @@
+type vendor_j716f_cs35l41, domain;
+type vendor_j716f_cs35l41_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_j716f_cs35l41)
+
+allow vendor_j716f_cs35l41 vendor_shell_exec:file rx_file_perms;
+allow vendor_j716f_cs35l41 vendor_toolbox_exec:file rx_file_perms;
+allow vendor_j716f_cs35l41 vendor_file:file rx_file_perms;
+allow vendor_j716f_cs35l41 audio_device:dir r_dir_perms;
+allow vendor_j716f_cs35l41 audio_device:chr_file rw_file_perms;
+r_dir_file(vendor_j716f_cs35l41, mnt_vendor_file)
+
+# Allow init to mount read-only /vendor/dsp firmware partition
+allow init adsprpcd_file:dir mounton;
+
+# Allow dlkm_loader to initialize qrtr socket module and cs35l41 init helper to query qrtr
+allow dlkm_loader self:capability net_admin;
+allow vendor_j716f_cs35l41 qrtr_exec:file rx_file_perms;
+allow vendor_j716f_cs35l41 self:qipcrtr_socket create_socket_perms_no_ioctl;
+
+# Goodix Fingerprint Device & Vendor Data
+type vendor_goodix_fp_device, dev_type;
+type vendor_gf_data_file, file_type, data_file_type;
+
+# AIDL Camera Provider HAL (qcom-camss + libcamera SwIspConverter)
+type hal_camera_j716f, domain;
+type hal_camera_j716f_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_camera_j716f)
+hal_server_domain(hal_camera_j716f, hal_camera)
+binder_use(hal_camera_j716f)
+vndbinder_use(hal_camera_j716f)
+
+allow hal_camera_j716f video_device:dir r_dir_perms;
+allow hal_camera_j716f video_device:chr_file rw_file_perms;
+allow hal_camera_j716f gpu_device:chr_file rw_file_perms;
+allow hal_camera_j716f dmabuf_system_heap_device:chr_file r_file_perms;
+allow hal_camera_j716f dmabuf_heap_device:dir r_dir_perms;
+r_dir_file(hal_camera_j716f, vendor_configs_file)
+allow hal_camera_j716f sysfs:dir r_dir_perms;
+allow hal_camera_j716f sysfs:file r_file_perms;
+allow hal_camera_j716f sysfs:lnk_file r_file_perms;
+allow hal_camera_j716f proc:file r_file_perms;
+allow hal_camera_j716f hal_graphics_allocator:fd use;
+allow hal_camera_j716f hal_graphics_composer_default:fd use;
+allow hal_camera_j716f cameraserver:fd use;
+allow hal_camera_j716f appdomain:fd use;
+allow hal_camera_j716f self:capability sys_nice;
+dontaudit cameraserver vendor_minigbm_prop:file r_file_perms;
+
+# AIDL Fingerprint HAL (Goodix GF3626 + Mainline QSEECOM TEE)
+type hal_fingerprint_j716f, domain;
+type hal_fingerprint_j716f_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_fingerprint_j716f)
+hal_server_domain(hal_fingerprint_j716f, hal_fingerprint)
+binder_use(hal_fingerprint_j716f)
+vndbinder_use(hal_fingerprint_j716f)
+
+allow hal_fingerprint_j716f vendor_goodix_fp_device:chr_file rw_file_perms;
+allow hal_fingerprint_j716f tee_device:chr_file rw_file_perms;
+allow hal_fingerprint_j716f dmabuf_heap_device:dir r_dir_perms;
+allow hal_fingerprint_j716f dmabuf_system_heap_device:chr_file r_file_perms;
+allow hal_fingerprint_j716f uhid_device:chr_file rw_file_perms;
+allow hal_fingerprint_j716f input_device:dir r_dir_perms;
+allow hal_fingerprint_j716f input_device:chr_file rw_file_perms;
+r_dir_file(hal_fingerprint_j716f, vendor_configs_file)
+r_dir_file(hal_fingerprint_j716f, vendor_firmware_file)
+allow hal_fingerprint_j716f vendor_data_file:dir search;
+allow hal_fingerprint_j716f vendor_gf_data_file:dir create_dir_perms;
+allow hal_fingerprint_j716f vendor_gf_data_file:file create_file_perms;
+allow hal_fingerprint_j716f self:capability sys_admin;
+allow hal_fingerprint_j716f self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+
+# Legacy stock QTI xattr aliases on read-only UFS /mnt/vendor/persist (sda2)
+type vendor_j716f_persist_legacy_file, file_type, vendor_persist_type;
+typealias vendor_j716f_persist_legacy_file alias {
+    factory_persist_file
+    vendor_persist_alarm_file
+    vendor_persist_audio_file
+    vendor_persist_bluetooth_file
+    vendor_persist_data_file
+    vendor_persist_display_file
+    vendor_persist_drm_file
+    vendor_persist_hvdcp_file
+    vendor_persist_iar_db_file
+    vendor_persist_mmi_file
+    vendor_persist_qti_fp_file
+    vendor_persist_rfs_file
+    vendor_persist_rfs_shared_hlos_file
+    vendor_persist_secnvm_file
+    vendor_persist_time_file
+    vendor_persist_vendor_camera_file
+    vendor_persist_vpp_file
+};
+
+r_dir_file(vendor_init, vendor_j716f_persist_legacy_file)
+r_dir_file(vendor_j716f_cs35l41, vendor_j716f_persist_legacy_file)
+r_dir_file(vendor_j716f_cs35l41, vendor_sysfs_remoteproc)
+allow vendor_j716f_cs35l41 vendor_sysfs_remoteproc:file rw_file_perms;
+
+# Mainline remoteproc boot helper & Boot Control GPT / Sensors / USB / Suspend sysfs
+allow vendor_start_remoteproc vendor_shell_exec:file { entrypoint rx_file_perms };
+allow vendor_start_remoteproc vendor_toolbox_exec:file rx_file_perms;
+allow vendor_start_remoteproc sysfs:dir r_dir_perms;
+r_dir_file(vendor_start_remoteproc, vendor_sysfs_remoteproc)
+allow vendor_start_remoteproc vendor_sysfs_remoteproc:file rw_file_perms;
+
+allow hal_bootctl_default sd_device:blk_file rw_file_perms;
+allowxperm hal_bootctl_default sd_device:blk_file ioctl { BLKSSZGET };
+allow hal_bootctl_default modem_block_device:blk_file getattr;
+
+vendor_internal_prop(vendor_sensors_prop)
+set_prop(vendor_init, vendor_sensors_prop)
+set_prop(vendor_init, vendor_hwc_drm_prop)
+
+# Mainline AIDL Vibrator HAL (PM8150B qti-haptics EV_FF /dev/input/event*)
+vendor_internal_prop(vendor_j716f_vibrator_prop)
+set_prop(vendor_init, vendor_j716f_vibrator_prop)
+get_prop(hal_vibrator_default, vendor_j716f_vibrator_prop)
+allow hal_vibrator_default input_device:dir r_dir_perms;
+allow hal_vibrator_default input_device:chr_file rw_file_perms;
+
+# Device AIDL Health V5 HAL (UFS 3.1 JEDEC health_descriptor + block stat)
+type vendor_sysfs_ufs_health, fs_type, sysfs_type;
+r_dir_file({ hal_health_default charger_vendor }, vendor_sysfs_ufs_health)
+r_dir_file({ hal_health_default charger_vendor }, sysfs_devices_block)
+allow { hal_health_default charger_vendor } sysfs:lnk_file r_file_perms;
+
+r_dir_file(vendor_hexagonrpcd, vendor_configs_file)
+
+r_dir_file(hal_sensors_default, sysfs)
+r_dir_file(hal_sensors_default, vendor_configs_file)
+get_prop(hal_sensors_default, vendor_sensors_prop)
+allow hal_sensors_default self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow hal_sensors_default configfs:dir search;
+r_dir_file(hal_usb_gadget_default, sysfs)
+r_dir_file(system_suspend_server, sysfs_rtc)
+allow system_suspend_server sysfs_batteryinfo:dir r_dir_perms;
+allow system_suspend_server sysfs_batteryinfo:lnk_file r_file_perms;
+dontaudit system_suspend_server sysfs_batteryinfo:file r_file_perms;
+allow init mnt_vendor_file:file rename;
+allow init mnt_vendor_file:chr_file unlink;
+
+# Goodix GF3626 netlink IRQ socket, KeyMint/Gatekeeper ISharedSecret HMAC & property probe silence
+hal_client_domain(hal_fingerprint_j716f, hal_keymint)
+hal_client_domain(hal_fingerprint_j716f, hal_gatekeeper)
+allow hal_fingerprint_j716f self:netlink_socket create_socket_perms_no_ioctl;
+binder_call(hal_fingerprint_j716f, hal_gatekeeper_default)
+dontaudit hal_fingerprint_j716f default_prop:file r_file_perms;

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="me-cafebabe-aosp-mainline" fetch="https://github.com/me-cafebabe-aosp-mainline" />
+
+  <!-- TB-J716F Device (inherited repo), Prebuilt GKI 6.18 Modules, Kernel Source & Open-Source Venus C2 -->
+  <project name="isning/android_device_lenovo_J716F" path="device/lenovo/j716f" remote="github" revision="lineage-24.0" />
+  <project name="isning/android_device_lenovo_j716f-kernel" path="device/lenovo/j716f-kernel" remote="github" revision="lineage-24.0" />
+  <project name="isning/android_kernel_lenovo_sm8250" path="kernel/lenovo/sm8250" remote="github" revision="lineage-24.0" />
+  <project name="isning/android_vendor_lenovo_sm8250-opensource" path="vendor/lenovo/sm8250-opensource" remote="github" revision="lineage-24.0" />
+  <project name="isning/proprietary_vendor_lenovo_j716f" path="vendor/lenovo/j716f" remote="github" revision="lineage-24.0" />
+
+  <!-- Upstream Mainline Common & Open-Source HAL Dependencies (100% Unmodified) -->
+  <project name="LineageOS/android_device_mainline_common" path="device/mainline/common" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_device_mainline_qcom-common" path="device/mainline/qcom-common" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_hardware_mainline_common" path="hardware/mainline/common" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_hardware_mainline_qcom" path="hardware/mainline/qcom" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_vendor_mainline" path="vendor/mainline" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_linux-firmware-mainline" path="external/linux-firmware-mainline" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_drm_hwcomposer-upstream" path="external/drm_hwcomposer-upstream" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_libdisplay-info-upstream" path="external/libdisplay-info-upstream" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_minigbm-upstream" path="external/minigbm-upstream" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_mesa" path="external/mesa" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_prebuilts_mesa-build-dep" path="prebuilts/mesa-build-dep" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_alsa-lib" path="external/alsa-lib" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_alsa-ucm-conf" path="external/alsa-ucm-conf" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_external_tinyhal" path="external/tinyhal" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_hardware_sony_timekeep" path="hardware/sony/timekeep" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_hardware_linaro_libpm" path="hardware/linaro/libpm" remote="github" revision="lineage-24.0" />
+  <project name="LineageOS/android_hardware_qcom_bootctrl" path="hardware/qcom-caf/bootctrl" remote="github" revision="lineage-24.0-caf" />
+
+  <!-- Qualcomm SLPI Sensor Core (libssc + QRTR/QMI + GLib + Protobuf-C) -->
+  <project name="android_external_glib" path="external/mainline-hw-deps/glib" remote="me-cafebabe-aosp-mainline" revision="lineage-24.0" />
+  <project name="android_external_libqmi" path="external/mainline-hw-deps/libqmi" remote="me-cafebabe-aosp-mainline" revision="lineage-24.0" />
+  <project name="android_external_libqrtr-glib" path="external/mainline-hw-deps/libqrtr-glib" remote="me-cafebabe-aosp-mainline" revision="lineage-24.0" />
+  <project name="android_external_libssc" path="external/mainline-hw-deps/libssc" remote="me-cafebabe-aosp-mainline" revision="lineage-24.0" />
+  <project name="android_external_protobuf-c" path="external/mainline-hw-deps/protobuf-c" remote="me-cafebabe-aosp-mainline" revision="lineage-24.0" />
+</manifest>

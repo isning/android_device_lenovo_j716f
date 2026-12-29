@@ -1,0 +1,9 @@
+# Sensors HAL (android.hardware.sensors-service.mainline)
+vendor.sensors.			u:object_r:vendor_sensors_prop:s0
+
+# Vibrator HAL (android.hardware.vibrator-service.mainline)
+vendor.vibrator.		u:object_r:vendor_j716f_vibrator_prop:s0
+
+# DRM HWComposer read-only properties
+ro.vendor.hwc.drm.		u:object_r:vendor_hwc_drm_prop:s0
+ro.vendor.hwc.use_overlay_planes	u:object_r:vendor_hwc_drm_prop:s0
