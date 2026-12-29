@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 2560x1600@90Hz Dual-DSI AMOLED default & peak refresh rates -->
+    <integer name="config_defaultRefreshRate">90</integer>
+    <integer name="config_defaultPeakRefreshRate">90</integer>
+
+    <!-- Use clean SurfaceFlinger ColorLayer fade (MODE_FADE) instead of legacy GL_NEAREST screenshot shader (MODE_COOL_DOWN) -->
+    <bool name="config_animateScreenLights">true</bool>
+
+    <!-- Automatic brightness enabled via SLPI LTR-308 ambient light sensor + 0..2047 DCS backlight -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer name="config_screenBrightnessSettingMinimum">8</integer>
+    <integer name="config_screenBrightnessSettingDefault">102</integer>
+    <integer name="config_screenBrightnessSettingMaximum">255</integer>
+    <integer name="config_screenBrightnessDim">10</integer>
+    <integer name="config_autoBrightnessLightSensorRate">250</integer>
+    <integer name="config_lightSensorWarmupTime">0</integer>
+
+    <!-- 17 positive ambient lux thresholds (implicit 0 lux prepended by DisplayDeviceConfig.getLuxLevels => 18 control points) -->
+    <integer-array name="config_autoBrightnessLevels">
+        <item>1</item>
+        <item>3</item>
+        <item>10</item>
+        <item>25</item>
+        <item>50</item>
+        <item>100</item>
+        <item>200</item>
+        <item>350</item>
+        <item>600</item>
+        <item>1000</item>
+        <item>1500</item>
+        <item>2200</item>
+        <item>3200</item>
+        <item>4500</item>
+        <item>6000</item>
+        <item>8000</item>
+        <item>10000</item>
+    </integer-array>
+
+    <!-- 18 corresponding [0..255] backlight targets calibrated for RM69380 perceptual_lut (gamma 2.25) AMOLED -->
+    <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>10</item>
+        <item>15</item>
+        <item>22</item>
+        <item>34</item>
+        <item>48</item>
+        <item>64</item>
+        <item>80</item>
+        <item>96</item>
+        <item>114</item>
+        <item>132</item>
+        <item>150</item>
+        <item>168</item>
+        <item>188</item>
+        <item>208</item>
+        <item>226</item>
+        <item>240</item>
+        <item>248</item>
+        <item>255</item>
+    </integer-array>
+
+    <!-- Magnetic folio cover Hall sensor (SW_LID): sleep when closed, wake when opened.
+         Keep config_lidOpenRotation = -1 so LID_OPEN does not force ROTATION_0 over sensor auto-rotation. -->
+    <integer name="config_lidOpenRotation">-1</integer>
+    <bool name="config_lidControlsSleep">true</bool>
+
+    <!-- Full 4-way tablet rotation (0/90/180/270) including lock screen -->
+    <bool name="config_allowAllRotations">true</bool>
+    <bool name="config_enableLockScreenRotation">true</bool>
+
+    <!-- Mainline ASoC input event jack detection (FSA4480 / Type-C headset) -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+
+    <!-- Wi-Fi tablet: no cellular voice / SMS capability -->
+    <bool name="config_voice_capable">false</bool>
+    <bool name="config_sms_capable">false</bool>
+
+    <!-- Enable on-screen software navigation bar / tablet taskbar and edge back gestures -->
+    <bool name="config_showNavigationBar">true</bool>
+
+    <!-- Multi-display support for 11.5-inch 16:10 tablet + USB-C DP external monitor -->
+    <bool name="config_supportsMultiDisplay">true</bool>
+</resources>

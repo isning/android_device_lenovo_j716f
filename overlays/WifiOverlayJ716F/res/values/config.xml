@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- QCA6390 ath11k Wi-Fi 6 (2.4GHz / 5GHz 80MHz HE, WPA3-SAE, AP+STA concurrency) -->
+    <bool name="config_wifi5ghzSupport">true</bool>
+    <bool name="config_wifi6ghzSupport">false</bool>
+    <bool name="config_wifiSaeUpgradeEnabled">true</bool>
+    <bool name="config_wifiSoftapIeee80211axSupported">true</bool>
+</resources>

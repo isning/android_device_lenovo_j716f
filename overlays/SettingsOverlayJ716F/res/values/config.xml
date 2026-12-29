@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Enable Battery Information & TI BQ27541-G1 hardware cycle count display -->
+    <bool name="config_show_battery_info">true</bool>
+    <bool name="config_show_battery_cycle_count">true</bool>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TB-J716F left-edge power + Goodix GF3626 fingerprint combo button center in natural
+         2560x1600 ROTATION_0 ([210..370] px below top edge => center Y = 290px, left edge X = 0px) -->
+    <dimen name="physical_power_button_center_screen_location_y">290px</dimen>
+    <dimen name="physical_fingerprint_sensor_center_screen_location_x">0px</dimen>
+    <dimen name="physical_fingerprint_sensor_center_screen_location_y">290px</dimen>
+
+    <!-- TB-J716F right-edge centered USB-C charging port in natural 2560x1600 ROTATION_0
+         (X = 1.0 * 2560 = 2560px, Y = 0.5 * 1600 = 800px; rotated across 0/90/180/270 by WiredChargingRippleController) -->
+    <item name="physical_charger_port_location_normalized_x" type="dimen" format="float">1.0</item>
+    <item name="physical_charger_port_location_normalized_y" type="dimen" format="float">0.5</item>
+</resources>
