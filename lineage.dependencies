@@ -1,0 +1,27 @@
+[
+  {
+    "repository": "android_device_mainline_common",
+    "target_path": "device/mainline/common"
+  },
+  {
+    "repository": "android_device_mainline_qcom-common",
+    "target_path": "device/mainline/qcom-common"
+  },
+  {
+    "repository": "android_hardware_mainline_common",
+    "target_path": "hardware/mainline/common"
+  },
+  {
+    "repository": "android_hardware_mainline_qcom",
+    "target_path": "hardware/mainline/qcom"
+  },
+  {
+    "repository": "android_hardware_qcom_bootctrl",
+    "target_path": "hardware/qcom-caf/bootctrl",
+    "branch": "lineage-24.0-caf"
+  },
+  {
+    "repository": "android_vendor_lenovo_sm8250-opensource",
+    "target_path": "vendor/lenovo/sm8250-opensource"
+  }
+]

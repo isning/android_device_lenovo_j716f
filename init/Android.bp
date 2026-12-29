@@ -1,0 +1,37 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "init.j716f.rc",
+    src: "init.j716f.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.mainline.qcom.sm8250.rc",
+    src: "init.mainline.qcom.sm8250.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.recovery.j716f.rc",
+    src: "init.recovery.j716f.rc",
+    sub_dir: "init",
+    recovery: true,
+}
+
+prebuilt_etc {
+    name: "ueventd.j716f.rc",
+    src: "ueventd.j716f.rc",
+    vendor: true,
+}
+
+sh_binary {
+    name: "init.j716f.cs35l41.sh",
+    src: "init.j716f.cs35l41.sh",
+    vendor: true,
+}

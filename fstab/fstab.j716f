@@ -1,0 +1,35 @@
+# Android fstab file for Lenovo Xiaoxin Pad Pro 2021 (TB-J716F) - Native UFS A/B Dynamic Partitions (EROFS + F2FS, GKI 6.18)
+#<src>                                                 <mnt_point>            <type>  <mnt_flags and options>                                                                 <fs_mgr_flags>
+system                                                 /system                erofs   ro                                                                                      wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+system                                                 /system                ext4    ro,barrier=1,discard                                                                    wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+system_ext                                             /system_ext            erofs   ro                                                                                      wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+system_ext                                             /system_ext            ext4    ro,barrier=1,discard                                                                    wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+product                                                /product               erofs   ro                                                                                      wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+product                                                /product               ext4    ro,barrier=1,discard                                                                    wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+vendor                                                 /vendor                erofs   ro                                                                                      wait,slotselect,avb=vbmeta,logical,first_stage_mount
+vendor                                                 /vendor                ext4    ro,barrier=1,discard                                                                    wait,slotselect,avb=vbmeta,logical,first_stage_mount
+odm                                                    /odm                   erofs   ro                                                                                      wait,slotselect,avb=vbmeta,logical,first_stage_mount
+odm                                                    /odm                   ext4    ro,barrier=1,discard                                                                    wait,slotselect,avb=vbmeta,logical,first_stage_mount
+system_dlkm                                            /system_dlkm           erofs   ro                                                                                      wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+system_dlkm                                            /system_dlkm           ext4    ro,barrier=1,discard                                                                    wait,slotselect,avb=vbmeta_system,logical,first_stage_mount
+vendor_dlkm                                            /vendor_dlkm           erofs   ro                                                                                      wait,slotselect,avb=vbmeta,logical,first_stage_mount
+vendor_dlkm                                            /vendor_dlkm           ext4    ro,barrier=1,discard                                                                    wait,slotselect,avb=vbmeta,logical,first_stage_mount
+/dev/block/by-name/recovery                            /recovery              emmc    defaults                                                                                slotselect,avb=recovery,first_stage_mount
+
+# UFS Metadata & Userdata (Software FBE v2; supports both F2FS and EXT4 userdata formatting)
+/dev/block/by-name/metadata                            /metadata              ext4    noatime,nosuid,nodev,discard,data=journal,commit=1                                      wait,check,formattable,first_stage_mount
+/dev/block/by-name/userdata                            /data                  f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt  latemount,wait,check,formattable,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,quota,reservedsize=128M,checkpoint=fs,sysfs_path=/sys/devices/platform/soc@0/1d84000.ufshc
+/dev/block/by-name/userdata                            /data                  ext4    noatime,nosuid,nodev,barrier=1,noauto_da_alloc,discard,inlinecrypt                      latemount,wait,check,formattable,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,quota,reservedsize=128M,sysfs_path=/sys/devices/platform/soc@0/1d84000.ufshc
+
+# Stock Factory Calibration & Firmware Partitions (Mounted Read-Only; persist wrapped by qcom-common overlayfs)
+/dev/block/by-name/persist                             /mnt/vendor/persist    ext4    ro,noatime,nosuid,nodev,barrier=1                                                       wait
+/dev/block/by-name/dsp                                 /vendor/dsp            ext4    ro,nosuid,nodev,barrier=1                                                               wait,slotselect
+/dev/block/by-name/modem                               /vendor/firmware_mnt   vfat    ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337                                wait,slotselect
+/dev/block/by-name/misc                                /misc                  emmc    defaults                                                                                defaults
+
+# ZRAM Swap (3 GiB zstd)
+/dev/block/zram0                                       none                   swap    defaults                                                                                zramsize=3221225472,max_comp_streams=8
+
+# External Portable Storage (microSDXC on sdhci@8804000 & USB-C OTG on dwc3@a600000)
+/devices/platform/soc@0/8804000.mmc/mmc_host*          auto                   auto    defaults                                                                                voldmanaged=sdcard1:auto,encryptable=userdata
+/devices/platform/soc@0/a600000.usb*                   auto                   auto    defaults                                                                                voldmanaged=usb:auto

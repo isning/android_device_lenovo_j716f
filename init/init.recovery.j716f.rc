@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+import /init.recovery.mainline.qcom.rc
+
+on early-init
+    setprop sys.usb.controller a600000.usb
+    setprop sys.usb.configfs 1
+
+on init
+    mkdir /dev/block/bootdevice
+    symlink /dev/block/by-name /dev/block/bootdevice/by-name
+    write /sys/class/backlight/ae94000.dsi.0/brightness 1350

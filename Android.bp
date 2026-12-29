@@ -1,11 +1,15 @@
 //
-// Copyright (C) 2023 The LineageOS Project
-//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
 //
 
 soong_namespace {
     imports: [
-        "hardware/qcom-caf/bootctrl"
-    ]
+        "device/mainline/common",
+        "device/mainline/qcom-common",
+        "hardware/mainline/common",
+        "hardware/mainline/qcom",
+        "vendor/lenovo/j716f",
+        "vendor/lenovo/sm8250-opensource/v4l2_codec2",
+    ],
 }

@@ -1,0 +1,21 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on early-boot
+    # Dual-DSI Raydium RM69380 2560x1600@90Hz AMOLED MIPI-DSI DCS Backlight (0..2047)
+    chown system system /sys/class/backlight/ae94000.dsi.0/brightness
+    chown system system /sys/class/backlight/ae94000.dsi.0/max_brightness
+    chown system system /sys/class/backlight/ae94000.dsi.0/bl_power
+    chmod 0664 /sys/class/backlight/ae94000.dsi.0/brightness
+    chmod 0664 /sys/class/backlight/ae94000.dsi.0/bl_power
+
+on boot
+    # Snapdragon 870 (SM8250-AC) 4+3+1 Kryo 585 cpuset placement:
+    # CPU 0-3: Silver (1.80 GHz), CPU 4-6: Gold (2.42 GHz), CPU 7: Prime (3.19 GHz)
+    write /dev/cpuset/background/cpus 0-2
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/foreground/cpus 0-6
+    write /dev/cpuset/top-app/cpus 0-7

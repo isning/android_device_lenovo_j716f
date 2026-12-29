@@ -1,0 +1,5 @@
+# Display (11.5" 2560x1600@90Hz OLED, native landscape orientation on tablet)
+ro.sf.lcd_density=320
+ro.surface_flinger.primary_display_orientation=ORIENTATION_0
+ro.surface_flinger.use_content_detection_for_refresh_rate=true
+ro.surface_flinger.set_idle_timer_ms=2000

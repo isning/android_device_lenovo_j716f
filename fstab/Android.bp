@@ -1,0 +1,24 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "fstab.j716f",
+    src: select(soong_config_variable("j716f_build", "gsi_vendor_mode"), {
+        true: "fstab.gsi.j716f",
+        default: "fstab.j716f",
+    }),
+    filename: "fstab.j716f",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "fstab.j716f.ramdisk",
+    src: select(soong_config_variable("j716f_build", "gsi_vendor_mode"), {
+        true: "fstab.gsi.j716f",
+        default: "fstab.j716f",
+    }),
+    filename: "fstab.j716f",
+    ramdisk: true,
+}
