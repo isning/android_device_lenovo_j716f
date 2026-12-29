@@ -1,0 +1,7 @@
+service vendor.camera-provider-j716f /vendor/bin/hw/android.hardware.camera.provider-V3-j716f-service
+    class hal
+    user cameraserver
+    group audio camera input drmrpc system graphics media
+    ioprio rt 4
+    capabilities SYS_NICE
+    task_profiles CameraServiceCapacity MaxPerformance
