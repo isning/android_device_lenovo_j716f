@@ -1,0 +1,17 @@
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+prebuilt_etc {
+    name: "sensors.j716f.conf",
+    filename: "sensors.conf",
+    src: "sensors.conf",
+    sub_dir: "sensors",
+    vendor: true,
+}
+
+install_symlink {
+    name: "vendor_etc_hexagonrpcd-root_sensors_sns_reg_version_symlink",
+    vendor: true,
+    installed_location: "etc/hexagonrpcd-root/sensors/sns_reg_version",
+    symlink_target: "/mnt/vendor/persist/sensors/registry/sns_reg_version",
+}
