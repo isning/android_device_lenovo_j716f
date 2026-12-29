@@ -1,0 +1,28 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_usr_idc {
+    name: "Goodix_Capacitive_TouchScreen.idc",
+    src: "idc/Goodix_Capacitive_TouchScreen.idc",
+    vendor: true,
+}
+
+prebuilt_usr_idc {
+    name: "Vendor_17ef_Product_610b.idc",
+    src: "idc/Vendor_17ef_Product_610b.idc",
+    vendor: true,
+}
+
+prebuilt_usr_idc {
+    name: "Vendor_04f3_Product_3164.idc",
+    src: "idc/Vendor_04f3_Product_3164.idc",
+    vendor: true,
+}
+
+prebuilt_usr_keylayout {
+    name: "Lenovo_Folio_Hall_Switch.kl",
+    src: "keylayout/Lenovo_Folio_Hall_Switch.kl",
+    vendor: true,
+}
