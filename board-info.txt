@@ -1,0 +1,1 @@
+require board=p11_pro_plus

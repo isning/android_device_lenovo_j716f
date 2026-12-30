@@ -1,0 +1,57 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Audio
+vendor.audio.mainline.cards=0
+vendor.audio.mainline.card.0.bits=32,24
+vendor.audio.mainline.card.0.rates=48000
+vendor.audio.mainline.wait_for_cards_ms=30000
+vendor.audio.mainline.ucm.enabled=true
+vendor.audio.mainline.ucm.verb=HiFi
+vendor.audio.mainline.latency_ms=20
+vendor.audio.mainline.fast_latency_ms=10
+
+# Bluetooth
+vendor.bluetooth.soc=hastings
+
+# Camera & Media
+ro.hardware.camera=libcamera
+ro.vendor.v4l2_codec2.encoder.supported.hevc=true
+
+# Graphics
+ro.hardware.egl=mesa
+ro.hardware.vulkan=freedreno
+ro.opengles.version=196610
+vendor.hwc.drm.scale_with_gpu=true
+vendor.hwc.drm.enable_hdcp_on_hotplug=false
+
+# Remoteproc
+vendor.remoteproc.adsp.firmware=qcom/sm8250/LENOVO/J716F/adsp.mbn
+vendor.remoteproc.cdsp.firmware=qcom/sm8250/LENOVO/J716F/cdsp.mbn
+vendor.remoteproc.slpi.firmware=qcom/sm8250/LENOVO/J716F/slpi.mbn
+
+# Sensors
+vendor.sensors.ssc.discovery_wait_ms=20000
+vendor.sensors.wait_for_sensors=6
+vendor.sensors.wait_for_sensors_timeout_ms=30000
+vendor.sensors.composite.device_orientation.enabled=true
+
+# Thermal
+vendor.thermal.config=thermal-j716f.json
+
+# USB Controller
+vendor.usb.controller=a600000.usb
+
+# Vibrator
+vendor.vibrator.effect.click.duration_ms=35
+vendor.vibrator.effect.double_click.duration_ms=90
+vendor.vibrator.effect.tick.duration_ms=22
+vendor.vibrator.effect.thud.duration_ms=55
+vendor.vibrator.effect.pop.duration_ms=20
+vendor.vibrator.effect.heavy_click.duration_ms=55
+vendor.vibrator.effect.texture_tick.duration_ms=18
+
+# Wi-Fi
+wifi.interface=wlan0
