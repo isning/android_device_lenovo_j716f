@@ -1,0 +1,17 @@
+type vendor_j716f_cs35l41, domain;
+type vendor_j716f_cs35l41_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_j716f_cs35l41)
+
+allow vendor_j716f_cs35l41 audio_device:chr_file rw_file_perms;
+allow vendor_j716f_cs35l41 audio_device:dir r_dir_perms;
+allow vendor_j716f_cs35l41 qrtr_exec:file rx_file_perms;
+allow vendor_j716f_cs35l41 self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow vendor_j716f_cs35l41 vendor_file:file rx_file_perms;
+allow vendor_j716f_cs35l41 vendor_shell_exec:file rx_file_perms;
+allow vendor_j716f_cs35l41 vendor_sysfs_remoteproc:file rw_file_perms;
+allow vendor_j716f_cs35l41 vendor_toolbox_exec:file rx_file_perms;
+
+r_dir_file(vendor_j716f_cs35l41, mnt_vendor_file)
+r_dir_file(vendor_j716f_cs35l41, vendor_j716f_persist_legacy_file)
+r_dir_file(vendor_j716f_cs35l41, vendor_sysfs_remoteproc)

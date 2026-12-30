@@ -1,0 +1,27 @@
+type hal_camera_sm8250, domain;
+type hal_camera_sm8250_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_camera_sm8250)
+hal_server_domain(hal_camera_sm8250, hal_camera)
+
+binder_use(hal_camera_sm8250)
+vndbinder_use(hal_camera_sm8250)
+
+allow hal_camera_sm8250 appdomain:fd use;
+allow hal_camera_sm8250 cameraserver:fd use;
+allow hal_camera_sm8250 dmabuf_heap_device:dir r_dir_perms;
+allow hal_camera_sm8250 dmabuf_system_heap_device:chr_file r_file_perms;
+allow hal_camera_sm8250 gpu_device:chr_file rw_file_perms;
+allow hal_camera_sm8250 hal_graphics_allocator:fd use;
+allow hal_camera_sm8250 hal_graphics_composer_default:fd use;
+allow hal_camera_sm8250 proc:file r_file_perms;
+allow hal_camera_sm8250 self:capability sys_nice;
+allow hal_camera_sm8250 sysfs:dir r_dir_perms;
+allow hal_camera_sm8250 sysfs:file r_file_perms;
+allow hal_camera_sm8250 sysfs:lnk_file r_file_perms;
+allow hal_camera_sm8250 video_device:chr_file rw_file_perms;
+allow hal_camera_sm8250 video_device:dir r_dir_perms;
+
+r_dir_file(hal_camera_sm8250, vendor_configs_file)
+
+dontaudit cameraserver vendor_minigbm_prop:file r_file_perms;
