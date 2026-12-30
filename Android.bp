@@ -1,0 +1,16 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+    imports: [
+        "device/mainline/common",
+        "device/mainline/qcom-common",
+        "hardware/lenovo",
+        "hardware/mainline/common",
+        "hardware/mainline/qcom",
+        "vendor/lenovo/j716f",
+        "vendor/lenovo/sm8250/v4l2_codec2",
+    ],
+}

@@ -1,0 +1,1 @@
+require board=j716f|kona|sm8250
