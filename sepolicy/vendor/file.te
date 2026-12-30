@@ -1,0 +1,24 @@
+type vendor_gf_data_file, file_type, data_file_type;
+type vendor_sysfs_ufs_health, fs_type, sysfs_type;
+
+# Legacy stock QTI xattr aliases on read-only UFS /mnt/vendor/persist
+type vendor_j716f_persist_legacy_file, file_type, vendor_persist_type;
+typealias vendor_j716f_persist_legacy_file alias {
+    factory_persist_file
+    vendor_persist_alarm_file
+    vendor_persist_audio_file
+    vendor_persist_bluetooth_file
+    vendor_persist_data_file
+    vendor_persist_display_file
+    vendor_persist_drm_file
+    vendor_persist_hvdcp_file
+    vendor_persist_iar_db_file
+    vendor_persist_mmi_file
+    vendor_persist_qti_fp_file
+    vendor_persist_rfs_file
+    vendor_persist_rfs_shared_hlos_file
+    vendor_persist_secnvm_file
+    vendor_persist_time_file
+    vendor_persist_vendor_camera_file
+    vendor_persist_vpp_file
+};

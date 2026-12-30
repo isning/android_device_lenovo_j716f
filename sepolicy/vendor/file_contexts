@@ -1,0 +1,64 @@
+# Block devices
+/sys/devices/platform/soc@0/1d84000\.ufshc/host0/target0\:0\:0/0\:0\:0\:[0-7]/block/sd[a-h](/.*)?	u:object_r:sysfs_devices_block:s0
+/sys/devices/platform/soc@0/1d84000\.ufshc/host0/target0\:0\:0/0\:0\:0\:[0-7]/scsi_generic(/.*)?	u:object_r:vendor_sysfs_scsi_target:s0
+/sys/devices/platform/soc@0/8804000\.mmc(/.*)?				u:object_r:sysfs_devices_block:s0
+
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/boot_[ab]		u:object_r:boot_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/dtbo_[ab]		u:object_r:dtbo_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/recovery_[ab]		u:object_r:recovery_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/vbmeta_[ab]		u:object_r:boot_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/vbmeta_system_[ab]	u:object_r:boot_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/super			u:object_r:super_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/metadata		u:object_r:metadata_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/userdata		u:object_r:userdata_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/persist		u:object_r:block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/misc			u:object_r:misc_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/frp			u:object_r:frp_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/fsc			u:object_r:modem_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/fsg			u:object_r:modem_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/modemst[12]		u:object_r:modem_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/mdm1m9kefs[123c]	u:object_r:modem_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/dsp_[ab]		u:object_r:modem_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/modem_[ab]		u:object_r:modem_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/bluetooth_[ab]	u:object_r:modem_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/abl_[ab]		u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/aop_[ab]		u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/apdp			u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/cmnlib(64)?_[ab]	u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/devcfg_[ab]		u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/featenabler_[ab]	u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/hyp_[ab]		u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/imagefv_[ab]		u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/keymaster_[ab]	u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/keystore		u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/mdtp(secapp)?_[ab]	u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/msadp			u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/multiimg(oem|qti)_[ab]	u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/qupfw_[ab]		u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/storsec		u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/tz_[ab]		u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/uefisecapp_[ab]	u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/vm-(linux|system)_[ab]	u:object_r:bootloader_block_device:s0
+/dev/block/platform/soc@0/1d84000\.ufshc/by-name/xbl(_config)?_[ab]	u:object_r:bootloader_block_device:s0
+
+# Firmware & persist
+/(vendor|system/vendor)/dsp(/.*)?					u:object_r:adsprpcd_file:s0
+/mnt/vendor/persist/sensors(/.*)?					u:object_r:vendor_persist_sensors_file:s0
+
+# Bluetooth
+/dev/ttyHS0								u:object_r:hci_attach_dev:s0
+
+# TEE, fingerprint & DRM
+/dev/tee(priv)?[0-9]*							u:object_r:tee_device:s0
+/dev/goodix_fp								u:object_r:vendor_goodix_fp_device:s0
+/data/vendor/gf_data(/.*)?						u:object_r:vendor_gf_data_file:s0
+/data/vendor/mediadrm(/.*)?						u:object_r:mediadrm_vendor_data_file:s0
+
+# Vendor services
+/(vendor|system/vendor)/bin/hexagonrpcd\.sm8250				u:object_r:vendor_hexagonrpcd_exec:s0
+/(vendor|system/vendor)/bin/init\.j716f\.cs35l41\.sh			u:object_r:vendor_j716f_cs35l41_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.bluetooth-service\.lenovo		u:object_r:hal_bluetooth_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider-V3-sm8250-service	u:object_r:hal_camera_sm8250_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.j716f	u:object_r:hal_fingerprint_j716f_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.health-service\.j716f			u:object_r:hal_health_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.drm-service\.widevine(-rikers)?	u:object_r:hal_drm_widevine_exec:s0

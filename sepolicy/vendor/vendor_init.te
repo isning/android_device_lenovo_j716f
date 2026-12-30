@@ -1,0 +1,4 @@
+r_dir_file(vendor_init, vendor_j716f_persist_legacy_file)
+set_prop(vendor_init, vendor_hwc_drm_prop)
+set_prop(vendor_init, vendor_j716f_vibrator_prop)
+set_prop(vendor_init, vendor_sensors_prop)

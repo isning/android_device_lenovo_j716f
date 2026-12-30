@@ -1,0 +1,30 @@
+type hal_fingerprint_j716f, domain;
+type hal_fingerprint_j716f_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_fingerprint_j716f)
+hal_server_domain(hal_fingerprint_j716f, hal_fingerprint)
+hal_client_domain(hal_fingerprint_j716f, hal_gatekeeper)
+hal_client_domain(hal_fingerprint_j716f, hal_keymint)
+
+binder_use(hal_fingerprint_j716f)
+vndbinder_use(hal_fingerprint_j716f)
+binder_call(hal_fingerprint_j716f, hal_gatekeeper_default)
+
+allow hal_fingerprint_j716f dmabuf_heap_device:dir r_dir_perms;
+allow hal_fingerprint_j716f dmabuf_system_heap_device:chr_file r_file_perms;
+allow hal_fingerprint_j716f input_device:chr_file rw_file_perms;
+allow hal_fingerprint_j716f input_device:dir r_dir_perms;
+allow hal_fingerprint_j716f self:capability sys_admin;
+allow hal_fingerprint_j716f self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow hal_fingerprint_j716f self:netlink_socket create_socket_perms_no_ioctl;
+allow hal_fingerprint_j716f tee_device:chr_file rw_file_perms;
+allow hal_fingerprint_j716f uhid_device:chr_file rw_file_perms;
+allow hal_fingerprint_j716f vendor_data_file:dir search;
+allow hal_fingerprint_j716f vendor_gf_data_file:dir create_dir_perms;
+allow hal_fingerprint_j716f vendor_gf_data_file:file create_file_perms;
+allow hal_fingerprint_j716f vendor_goodix_fp_device:chr_file rw_file_perms;
+
+r_dir_file(hal_fingerprint_j716f, vendor_configs_file)
+r_dir_file(hal_fingerprint_j716f, vendor_firmware_file)
+
+dontaudit hal_fingerprint_j716f default_prop:file r_file_perms;

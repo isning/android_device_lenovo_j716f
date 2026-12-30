@@ -1,0 +1,9 @@
+# Sensors
+vendor.sensors.			u:object_r:vendor_sensors_prop:s0
+
+# Vibrator
+vendor.vibrator.		u:object_r:vendor_j716f_vibrator_prop:s0
+
+# Display
+ro.vendor.hwc.drm.		u:object_r:vendor_hwc_drm_prop:s0
+ro.vendor.hwc.use_overlay_planes	u:object_r:vendor_hwc_drm_prop:s0
