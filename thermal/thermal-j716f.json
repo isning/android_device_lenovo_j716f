@@ -1,0 +1,35 @@
+{
+    "Sensors": [
+        {
+            "Name": "cpu0-thermal",
+            "Type": "CPU",
+            "Throttling": [{ "Type": "Hot", "Severe": 90, "Shutdown": 110 }]
+        },
+        {
+            "Name": "cpu4-top-thermal",
+            "Type": "CPU",
+            "Throttling": [{ "Type": "Hot", "Severe": 92, "Shutdown": 110 }]
+        },
+        {
+            "Name": "cpu7-top-thermal",
+            "Type": "CPU",
+            "Throttling": [{ "Type": "Hot", "Severe": 95, "Shutdown": 110 }]
+        },
+        {
+            "Name": "gpu-top-thermal",
+            "Type": "GPU",
+            "Throttling": [{ "Type": "Hot", "Severe": 92, "Shutdown": 110 }]
+        },
+        {
+            "Name": "bq27541-0",
+            "Type": "BATTERY",
+            "Throttling": [{ "Type": "Hot", "Severe": 52, "Shutdown": 60 }]
+        },
+        {
+            "Name": "pm8150-thermal",
+            "Type": "SKIN",
+            "Multiplier": 0.001,
+            "Throttling": [{ "Type": "Hot", "Severe": 55, "Shutdown": 75 }]
+        }
+    ]
+}

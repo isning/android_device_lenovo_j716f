@@ -1,0 +1,62 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+import /vendor/etc/init/hw/init.mainline.qcom.rc
+
+on early-init
+    setprop sys.usb.controller a600000.usb
+
+on fs
+    mount_all /vendor/etc/fstab.j716f --early
+    restorecon_recursive /mnt/vendor/persist
+
+on late-fs
+    mount_all /vendor/etc/fstab.j716f --late
+
+on post-fs-data
+    mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
+    mkdir /data/vendor/gf_data 0770 system system
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+
+on early-boot
+    # Backlight
+    chown system system /sys/class/backlight/ae94000.dsi.0/brightness
+    chown system system /sys/class/backlight/ae94000.dsi.0/max_brightness
+    chown system system /sys/class/backlight/ae94000.dsi.0/bl_power
+    chmod 0664 /sys/class/backlight/ae94000.dsi.0/brightness
+    chmod 0664 /sys/class/backlight/ae94000.dsi.0/bl_power
+
+on property:init.svc.vendor.dlkm_loader_mainline=stopped
+    # QRTR, remoteproc, and speaker calibration
+    exec - root -- /vendor/bin/qrtr-cfg 1
+    trigger start_all_remoteproc
+    start vendor.j716f-cs35l41-cal
+
+on boot
+    # Cpusets
+    write /dev/cpuset/background/cpus 0-2
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/foreground/cpus 0-6
+    write /dev/cpuset/top-app/cpus 0-7
+
+    # Bluetooth
+    chown bluetooth bluetooth /dev/ttyHS0
+    chmod 0660 /dev/ttyHS0
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/state
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
+    chmod 0660 /sys/class/rfkill/rfkill0/state
+
+    # Default brightness
+    write /sys/class/backlight/ae94000.dsi.0/brightness 1350
+
+service vendor.j716f-cs35l41-cal /vendor/bin/init.j716f.cs35l41.sh
+    class late_start
+    user root
+    group root audio system
+    oneshot
+    disabled

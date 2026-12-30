@@ -1,0 +1,17 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "fstab.j716f",
+    src: "fstab.j716f",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "fstab.j716f.ramdisk",
+    src: "fstab.j716f",
+    filename: "fstab.j716f",
+    ramdisk: true,
+}
