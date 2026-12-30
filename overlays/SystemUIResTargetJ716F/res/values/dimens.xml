@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Left-edge power/fingerprint button center in ROTATION_0 -->
+    <dimen name="physical_power_button_center_screen_location_y">290px</dimen>
+    <dimen name="physical_fingerprint_sensor_center_screen_location_x">0px</dimen>
+    <dimen name="physical_fingerprint_sensor_center_screen_location_y">290px</dimen>
+
+    <!-- Right-edge USB-C port location in ROTATION_0 -->
+    <item name="physical_charger_port_location_normalized_x" type="dimen" format="float">1.0</item>
+    <item name="physical_charger_port_location_normalized_y" type="dimen" format="float">0.5</item>
+</resources>

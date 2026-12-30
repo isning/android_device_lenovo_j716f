@@ -1,0 +1,13 @@
+%YAML 1.1
+---
+cameras:
+  "/base/soc@0/cci@ac4f000/i2c-bus@0/camera@36":
+    location: back
+    rotation: 180
+  "/base/soc@0/cci@ac50000/i2c-bus@0/camera@10":
+    location: front
+    rotation: 0
+  "/base/soc@0/cci@ac50000/i2c-bus@1/camera@3f":
+    location: back
+    rotation: 180
+...

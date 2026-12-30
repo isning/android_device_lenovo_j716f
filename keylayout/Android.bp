@@ -1,0 +1,10 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_usr_keylayout {
+    name: "Lenovo_Folio_Hall_Switch.kl",
+    src: "Lenovo_Folio_Hall_Switch.kl",
+    vendor: true,
+}

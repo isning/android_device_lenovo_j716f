@@ -1,0 +1,22 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_usr_idc {
+    name: "Goodix_Capacitive_TouchScreen.idc",
+    src: "Goodix_Capacitive_TouchScreen.idc",
+    vendor: true,
+}
+
+prebuilt_usr_idc {
+    name: "Vendor_04f3_Product_3164.idc",
+    src: "Vendor_04f3_Product_3164.idc",
+    vendor: true,
+}
+
+prebuilt_usr_idc {
+    name: "Vendor_17ef_Product_610b.idc",
+    src: "Vendor_17ef_Product_610b.idc",
+    vendor: true,
+}
