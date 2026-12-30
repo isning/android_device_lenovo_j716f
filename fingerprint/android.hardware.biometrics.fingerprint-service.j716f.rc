@@ -1,0 +1,11 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+service vendor.fps_hal.j716f /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.j716f
+    class late_start
+    user system
+    group system input uhid
+    capabilities SYS_ADMIN
+    setenv LD_LIBRARY_PATH /vendor/lib64/gf_j716f:/vendor/lib64
