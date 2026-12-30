@@ -1,0 +1,66 @@
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "libion.j716f",
+    stem: "libion",
+    relative_install_path: "gf_j716f",
+    compile_multilib: "64",
+    vendor: true,
+    srcs: ["libion.c"],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}
+
+cc_library_shared {
+    name: "libQSEEComAPI",
+    compile_multilib: "64",
+    vendor: true,
+    srcs: ["libQSEEComAPI.c"],
+    shared_libs: ["liblog"],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}
+
+cc_binary {
+    name: "android.hardware.biometrics.fingerprint-service.j716f",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.biometrics.fingerprint-service.j716f.rc"],
+    vintf_fragments: ["android.hardware.biometrics.fingerprint-service.j716f.xml"],
+    srcs: ["FingerprintService.cpp"],
+    shared_libs: [
+        "libbase",
+        "libbinder",
+        "libbinder_ndk",
+        "libcrypto",
+        "libcutils",
+        "libdl",
+        "libhardware",
+        "liblog",
+        "libutils",
+    ],
+    static_libs: [
+        "android.hardware.biometrics.common-V4-ndk",
+        "android.hardware.biometrics.fingerprint-V5-ndk",
+        "android.hardware.keymaster-V4-ndk",
+        "android.hardware.security.sharedsecret-V1-ndk",
+    ],
+    required: [
+        "libion.j716f",
+        "libQSEEComAPI",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DLOG_TAG=\"FingerprintJ716F\"",
+    ],
+    ldflags: ["-Wl,--export-dynamic"],
+}

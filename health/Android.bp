@@ -1,0 +1,39 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_defaults {
+    name: "android.hardware.health-service.j716f-defaults",
+    relative_install_path: "hw",
+    vintf_fragments: ["android.hardware.health-service.j716f.xml"],
+    defaults: [
+        "libhealth_aidl_impl_user",
+    ],
+    static_libs: [
+        "libhealth_aidl_impl",
+    ],
+    srcs: ["HealthService.cpp"],
+}
+
+cc_binary {
+    name: "android.hardware.health-service.j716f",
+    vendor: true,
+    defaults: ["android.hardware.health-service.j716f-defaults"],
+    init_rc: ["android.hardware.health-service.j716f.rc"],
+    overrides: [
+        "android.hardware.health-service.example",
+        "charger",
+    ],
+}
+
+cc_binary {
+    name: "android.hardware.health-service.j716f_recovery",
+    recovery: true,
+    defaults: ["android.hardware.health-service.j716f-defaults"],
+    init_rc: ["android.hardware.health-service.j716f_recovery.rc"],
+    overrides: [
+        "android.hardware.health-service.example_recovery",
+        "charger.recovery",
+    ],
+}
