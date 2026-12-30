@@ -1,0 +1,2 @@
+# Magnetic folio cover Hall sensor (SW_LID = 0x00) wakes/sleeps display
+sw 0x00 LID
