@@ -1,0 +1,39 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Graphics & DRM
+/dev/dri/card*              0666   system     graphics
+/dev/dri/renderD*           0666   system     graphics
+
+# DMA-BUF Heaps
+/dev/dma_heap/system        0666   system     graphics
+/dev/dma_heap/system-uncached 0666 system     graphics
+/dev/dma_heap/linux,cma     0666   system     graphics
+/dev/dma_heap/default_cma_region 0666 system  graphics
+
+# FastRPC, TEE & Fingerprint
+/dev/fastrpc-*              0660   system     system
+/dev/tee*                   0660   system     system
+/dev/goodix_fp              0660   system     system
+/dev/uhid                   0660   system     uhid
+/dev/uinput                 0660   system     uhid
+
+# Bluetooth
+/dev/ttyHS0                 0660   bluetooth  bluetooth
+
+# Media & Camera
+/dev/video*                 0660   media      camera
+/dev/media*                 0660   media      camera
+/dev/v4l-subdev*            0660   media      camera
+
+# Audio
+/dev/snd/*                  0660   system     audio
+
+# IIO Sensors
+/dev/iio:device*            0660   system     system
+
+# Backlight
+/sys/class/backlight/ae94000.dsi.0   brightness      0664  system  system
+/sys/class/backlight/ae94000.dsi.0   max_brightness  0444  system  system

@@ -1,0 +1,42 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+install_symlink {
+    name: "symlink_firmware_qcom_sm8250_j716f",
+    vendor: true,
+    installed_location: "firmware/qcom/sm8250/Lenovo/j716f",
+    symlink_target: "/vendor/firmware/qcom/sm8250/LENOVO/J716F",
+}
+
+install_symlink {
+    name: "symlink_hexagonrpcd_sns_sensors_j716f",
+    vendor: true,
+    installed_location: "etc/hexagonrpcd-sns/sensors",
+    symlink_target: "/vendor/etc/hexagonrpcd-root/sensors",
+}
+
+install_symlink {
+    name: "symlink_hexagonrpcd_sns_socinfo_j716f",
+    vendor: true,
+    installed_location: "etc/hexagonrpcd-sns/socinfo",
+    symlink_target: "/vendor/etc/hexagonrpcd-root/socinfo",
+}
+
+install_symlink {
+    name: "symlink_hexagonrpcd_sns_reg_version_j716f",
+    vendor: true,
+    installed_location: "etc/hexagonrpcd-root/sensors/sns_reg_version",
+    symlink_target: "/mnt/vendor/persist/sensors/registry/sns_reg_version",
+}
+
+phony {
+    name: "all_symlink_firmware_j716f",
+    required: [
+        "symlink_firmware_qcom_sm8250_j716f",
+        "symlink_hexagonrpcd_sns_reg_version_j716f",
+        "symlink_hexagonrpcd_sns_sensors_j716f",
+        "symlink_hexagonrpcd_sns_socinfo_j716f",
+    ],
+}
