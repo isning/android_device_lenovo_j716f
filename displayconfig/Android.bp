@@ -10,3 +10,11 @@ prebuilt_etc {
     sub_dir: "displayconfig",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "displayconfig_port_0_j716f.xml",
+    src: "display_port_0.xml",
+    filename: "display_port_0.xml",
+    sub_dir: "displayconfig",
+    vendor: true,
+}

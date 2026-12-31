@@ -21,7 +21,7 @@ TARGET_HAS_VIBRATOR := true
 TARGET_HEALTH_HAL := custom
 TARGET_LIGHT_HAL := lineage
 TARGET_LIGHT_HAL_SCAN_FOR_BACKLIGHT_DEVICES := true
-TARGET_POWER_HAL := default-aidl
+TARGET_POWER_HAL := perfmgr-lineage
 TARGET_SENSORS_HAL := mainline
 TARGET_SUPPORTS_EXTERNAL_CAMERAS := true
 TARGET_SUPPORTS_SUSPEND := true
@@ -70,7 +70,8 @@ TARGET_SCREEN_HEIGHT := 1600
 TARGET_SCREEN_WIDTH := 2560
 
 PRODUCT_PACKAGES += \
-    displayconfig_default_j716f.xml
+    displayconfig_default_j716f.xml \
+    displayconfig_port_0_j716f.xml
 
 # Audio & Dolby Atmos (DAX3)
 PRODUCT_PACKAGES += \

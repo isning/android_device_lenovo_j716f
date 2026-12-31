@@ -1,0 +1,406 @@
+{
+    "Nodes": [
+        {
+            "Name": "CPUCluster0MinFreq",
+            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq",
+            "Values": [
+                "1804800",
+                "1344000",
+                "979200",
+                "691200",
+                "300000"
+            ],
+            "DefaultIndex": 4,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUCluster0MaxFreq",
+            "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq",
+            "Values": [
+                "1804800",
+                "1516800",
+                "1344000"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUCluster1MinFreq",
+            "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq",
+            "Values": [
+                "2419200",
+                "1862400",
+                "1478400",
+                "1171200",
+                "710400"
+            ],
+            "DefaultIndex": 4,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUCluster1MaxFreq",
+            "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq",
+            "Values": [
+                "2419200",
+                "1958400",
+                "1574400"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUCluster2MinFreq",
+            "Path": "/sys/devices/system/cpu/cpu7/cpufreq/scaling_min_freq",
+            "Values": [
+                "3091200",
+                "2265600",
+                "1747200",
+                "1305600",
+                "844800"
+            ],
+            "DefaultIndex": 4,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUCluster2MaxFreq",
+            "Path": "/sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq",
+            "Values": [
+                "9999999",
+                "2457600",
+                "1862400"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUMinFreq",
+            "Path": "/sys/class/devfreq/3d00000.gpu/min_freq",
+            "Values": [
+                "670000000",
+                "587000000",
+                "490000000",
+                "400000000",
+                "305000000"
+            ],
+            "DefaultIndex": 4,
+            "ResetOnInit": true,
+            "AllowFailure": true
+        },
+        {
+            "Name": "GPUMaxFreq",
+            "Path": "/sys/class/devfreq/3d00000.gpu/max_freq",
+            "Values": [
+                "670000000",
+                "587000000",
+                "490000000"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true,
+            "AllowFailure": true
+        },
+        {
+            "Name": "TopAppUclampMin",
+            "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
+            "Values": [
+                "60",
+                "35",
+                "20",
+                "10",
+                "0"
+            ],
+            "DefaultIndex": 4,
+            "ResetOnInit": true,
+            "AllowFailure": true
+        },
+        {
+            "Name": "ForegroundUclampMin",
+            "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
+            "Values": [
+                "30",
+                "15",
+                "0"
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true,
+            "AllowFailure": true
+        },
+        {
+            "Name": "PowerHalStateProp",
+            "Path": "vendor.powerhal.state",
+            "Values": [
+                "SUSTAINED_PERFORMANCE",
+                ""
+            ],
+            "Type": "Property",
+            "DefaultIndex": 1
+        },
+        {
+            "Name": "PowerHalAudioProp",
+            "Path": "vendor.powerhal.audio",
+            "Values": [
+                "AUDIO_STREAMING_LOW_LATENCY",
+                ""
+            ],
+            "Type": "Property",
+            "DefaultIndex": 1
+        },
+        {
+            "Name": "PowerHalRenderingProp",
+            "Path": "vendor.powerhal.rendering",
+            "Values": [
+                "EXPENSIVE_RENDERING",
+                ""
+            ],
+            "Type": "Property",
+            "DefaultIndex": 1
+        }
+    ],
+    "Actions": [
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUCluster0MinFreq",
+            "Duration": 0,
+            "Value": "979200"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUCluster1MinFreq",
+            "Duration": 0,
+            "Value": "1171200"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "400000000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "TopAppUclampMin",
+            "Duration": 0,
+            "Value": "20"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "CPUCluster0MinFreq",
+            "Duration": 80,
+            "Value": "979200"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "CPUCluster1MinFreq",
+            "Duration": 80,
+            "Value": "1171200"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "GPUMinFreq",
+            "Duration": 80,
+            "Value": "400000000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUCluster0MinFreq",
+            "Duration": 2500,
+            "Value": "1804800"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUCluster1MinFreq",
+            "Duration": 2500,
+            "Value": "2419200"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUCluster2MinFreq",
+            "Duration": 2500,
+            "Value": "2265600"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "GPUMinFreq",
+            "Duration": 2500,
+            "Value": "490000000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "TopAppUclampMin",
+            "Duration": 2500,
+            "Value": "60"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "ForegroundUclampMin",
+            "Duration": 2500,
+            "Value": "30"
+        },
+        {
+            "PowerHint": "GAME_LOADING",
+            "Node": "CPUCluster0MinFreq",
+            "Duration": 5000,
+            "Value": "1804800"
+        },
+        {
+            "PowerHint": "GAME_LOADING",
+            "Node": "CPUCluster1MinFreq",
+            "Duration": 5000,
+            "Value": "2419200"
+        },
+        {
+            "PowerHint": "GAME_LOADING",
+            "Node": "CPUCluster2MinFreq",
+            "Duration": 5000,
+            "Value": "2265600"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "490000000"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "TopAppUclampMin",
+            "Duration": 0,
+            "Value": "20"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "PowerHalRenderingProp",
+            "Duration": 0,
+            "Value": "EXPENSIVE_RENDERING"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "CPUCluster1MaxFreq",
+            "Duration": 0,
+            "Value": "1958400"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "CPUCluster2MaxFreq",
+            "Duration": 0,
+            "Value": "1862400"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "587000000"
+        },
+        {
+            "PowerHint": "SUSTAINED_PERFORMANCE",
+            "Node": "PowerHalStateProp",
+            "Duration": 0,
+            "Value": "SUSTAINED_PERFORMANCE"
+        },
+        {
+            "PowerHint": "FIXED_PERFORMANCE",
+            "Node": "CPUCluster0MinFreq",
+            "Duration": 0,
+            "Value": "1804800"
+        },
+        {
+            "PowerHint": "FIXED_PERFORMANCE",
+            "Node": "CPUCluster1MinFreq",
+            "Duration": 0,
+            "Value": "2419200"
+        },
+        {
+            "PowerHint": "FIXED_PERFORMANCE",
+            "Node": "CPUCluster2MinFreq",
+            "Duration": 0,
+            "Value": "2265600"
+        },
+        {
+            "PowerHint": "FIXED_PERFORMANCE",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "587000000"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUCluster0MaxFreq",
+            "Duration": 0,
+            "Value": "1516800"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUCluster1MaxFreq",
+            "Duration": 0,
+            "Value": "1574400"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "CPUCluster2MaxFreq",
+            "Duration": 0,
+            "Value": "1862400"
+        },
+        {
+            "PowerHint": "LOW_POWER",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "490000000"
+        },
+        {
+            "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+            "Node": "CPUCluster0MinFreq",
+            "Duration": 0,
+            "Value": "979200"
+        },
+        {
+            "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+            "Node": "PowerHalAudioProp",
+            "Duration": 0,
+            "Value": "AUDIO_STREAMING_LOW_LATENCY"
+        },
+        {
+            "PowerHint": "AUDIO_LAUNCH",
+            "Node": "CPUCluster0MinFreq",
+            "Duration": 1000,
+            "Value": "1344000"
+        },
+        {
+            "PowerHint": "AUDIO_LAUNCH",
+            "Node": "CPUCluster1MinFreq",
+            "Duration": 1000,
+            "Value": "1478400"
+        },
+        {
+            "PowerHint": "ML_ACC",
+            "Node": "CPUCluster1MinFreq",
+            "Duration": 1500,
+            "Value": "1862400"
+        },
+        {
+            "PowerHint": "ML_ACC",
+            "Node": "CPUCluster2MinFreq",
+            "Duration": 1500,
+            "Value": "2265600"
+        }
+    ],
+    "AdpfConfig": [
+        {
+            "Name": "ADPF_DEFAULT",
+            "PID_On": true,
+            "PID_Po": 5.0,
+            "PID_Pu": 3.0,
+            "PID_I": 0.001,
+            "PID_I_Init": 200,
+            "PID_I_High": 512,
+            "PID_I_Low": -120,
+            "PID_Do": 500.0,
+            "PID_Du": 0.0,
+            "SamplingWindow_P": 1,
+            "SamplingWindow_I": 0,
+            "SamplingWindow_D": 1,
+            "UclampMin_On": true,
+            "UclampMin_Init": 120,
+            "UclampMin_High": 512,
+            "UclampMin_Low": 0,
+            "ReportingRateLimitNs": 83333330,
+            "TargetTimeFactor": 1.0,
+            "StaleTimeFactor": 10.0
+        }
+    ]
+}

@@ -133,7 +133,6 @@ regmap-i3c.ko
 camcc-sm8250.ko
 lpass-gfm-sm8250.ko
 videocc-sm8250.ko
-qcom-cpufreq-nvmem.ko
 cma_heap.ko
 system_heap.ko
 bam_dma.ko

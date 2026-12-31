@@ -3,33 +3,110 @@
         {
             "Name": "cpu0-thermal",
             "Type": "CPU",
-            "Throttling": [{ "Type": "Hot", "Severe": 90, "Shutdown": 110 }]
+            "Throttling": [
+                {
+                    "Type": "Hot",
+                    "Light": 78,
+                    "Moderate": 84,
+                    "Severe": 90,
+                    "Critical": 96,
+                    "Emergency": 102,
+                    "Shutdown": 110
+                }
+            ]
         },
         {
             "Name": "cpu4-top-thermal",
             "Type": "CPU",
-            "Throttling": [{ "Type": "Hot", "Severe": 92, "Shutdown": 110 }]
+            "Throttling": [
+                {
+                    "Type": "Hot",
+                    "Light": 80,
+                    "Moderate": 86,
+                    "Severe": 92,
+                    "Critical": 98,
+                    "Emergency": 103,
+                    "Shutdown": 110
+                }
+            ]
         },
         {
             "Name": "cpu7-top-thermal",
             "Type": "CPU",
-            "Throttling": [{ "Type": "Hot", "Severe": 95, "Shutdown": 110 }]
+            "Throttling": [
+                {
+                    "Type": "Hot",
+                    "Light": 82,
+                    "Moderate": 88,
+                    "Severe": 95,
+                    "Critical": 100,
+                    "Emergency": 105,
+                    "Shutdown": 110
+                }
+            ]
         },
         {
             "Name": "gpu-top-thermal",
             "Type": "GPU",
-            "Throttling": [{ "Type": "Hot", "Severe": 92, "Shutdown": 110 }]
+            "Throttling": [
+                {
+                    "Type": "Hot",
+                    "Light": 78,
+                    "Moderate": 85,
+                    "Severe": 92,
+                    "Critical": 98,
+                    "Emergency": 103,
+                    "Shutdown": 110
+                }
+            ]
         },
         {
             "Name": "bq27541-0",
             "Type": "BATTERY",
-            "Throttling": [{ "Type": "Hot", "Severe": 52, "Shutdown": 60 }]
+            "Throttling": [
+                {
+                    "Type": "Hot",
+                    "Light": 44,
+                    "Moderate": 48,
+                    "Severe": 52,
+                    "Critical": 56,
+                    "Shutdown": 60
+                }
+            ]
         },
         {
             "Name": "pm8150-thermal",
             "Type": "SKIN",
             "Multiplier": 0.001,
-            "Throttling": [{ "Type": "Hot", "Severe": 55, "Shutdown": 75 }]
+            "Throttling": [
+                {
+                    "Type": "Hot",
+                    "Light": 45,
+                    "Moderate": 50,
+                    "Severe": 55,
+                    "Critical": 60,
+                    "Emergency": 65,
+                    "Shutdown": 75
+                }
+            ]
+        }
+    ],
+    "CoolingDevices": [
+        {
+            "Name": "cpufreq-cpu0",
+            "Type": "CPU"
+        },
+        {
+            "Name": "cpufreq-cpu4",
+            "Type": "CPU"
+        },
+        {
+            "Name": "cpufreq-cpu7",
+            "Type": "CPU"
+        },
+        {
+            "Name": "devfreq-3d00000.gpu",
+            "Type": "GPU"
         }
     ]
 }

@@ -59,8 +59,14 @@ on boot
     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
     chmod 0660 /sys/class/rfkill/rfkill0/state
 
-    # Default brightness (within 1..2047 normal SDR DC range)
-    write /sys/class/backlight/ae94000.dsi.0/brightness 1350
+    # GPU devfreq permissions for PowerHAL libperfmgr
+    chown system system /sys/class/devfreq/3d00000.gpu/min_freq
+    chown system system /sys/class/devfreq/3d00000.gpu/max_freq
+    chmod 0664 /sys/class/devfreq/3d00000.gpu/min_freq
+    chmod 0664 /sys/class/devfreq/3d00000.gpu/max_freq
+
+    # Default brightness (~177 nits linear SDR DC, matching screenBrightnessDefault=0.21)
+    write /sys/class/backlight/ae94000.dsi.0/brightness 860
 
 service vendor.j716f-cs35l41-cal /vendor/bin/init.j716f.cs35l41.sh
     class late_start

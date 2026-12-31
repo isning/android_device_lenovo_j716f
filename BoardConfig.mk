@@ -6,6 +6,9 @@
 DEVICE_PATH := device/lenovo/j716f
 USES_DEVICE_LENOVO_J716F := true
 
+# Power HAL (must be set before BoardConfigMainlineQcomCommon.mk for libperfmgr sepolicy)
+TARGET_POWER_HAL := perfmgr-lineage
+
 # Inherit from mainline/qcom-common
 MAINLINE_COMMON_PATH := device/mainline/common
 MAINLINE_QCOM_COMMON_PATH := device/mainline/qcom-common
@@ -92,9 +95,19 @@ BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD := \
     $(strip $(shell cat $(DEVICE_PATH)/modprobe/modules.load.recovery))
 RECOVERY_KERNEL_MODULES := $(BOARD_RECOVERY_RAMDISK_KERNEL_MODULES_LOAD)
 
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := \
+SYSTEM_KERNEL_MODULES := \
     $(strip $(shell cat $(DEVICE_PATH)/modprobe/modules.load.system_dlkm))
-SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := \
+    rust_binder.ko \
+    zsmalloc.ko \
+    zram.ko \
+    rfkill.ko \
+    bluetooth.ko \
+    btqca.ko \
+    pwrseq-core.ko \
+    hci_uart.ko \
+    hidp.ko \
+    rfcomm.ko
 
 BOARD_VENDOR_KERNEL_MODULES_LOAD := \
     $(strip $(shell cat $(DEVICE_PATH)/modprobe/modules.load.vendor_dlkm))

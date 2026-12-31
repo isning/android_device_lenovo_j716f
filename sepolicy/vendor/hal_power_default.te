@@ -1,0 +1,4 @@
+# Allow libperfmgr Power HAL to boost Adreno 650 devfreq nodes
+allow hal_power_default sysfs_gpu:dir r_dir_perms;
+allow hal_power_default sysfs_gpu:file rw_file_perms;
+allow hal_power_default sysfs_gpu:lnk_file r_file_perms;
