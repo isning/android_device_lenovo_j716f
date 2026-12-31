@@ -1,0 +1,20 @@
+type hal_aidl_dms_default, domain;
+type hal_aidl_dms_default_exec, exec_type, file_type, vendor_file_type;
+
+allow hal_aidl_dms_client hal_aidl_dms_server:binder { call transfer };
+allow hal_aidl_dms_client hal_aidl_dms_server:fd use;
+allow hal_aidl_dms_client hal_aidl_dms_service:service_manager find;
+allow hal_aidl_dms_default mediacodec:binder call;
+allow hal_aidl_dms_default vendor_dolby_data_file:dir create_dir_perms;
+allow hal_aidl_dms_default vendor_dolby_data_file:file create_file_perms;
+allow hal_aidl_dms_server hal_aidl_dms_client:binder { call transfer };
+allow hal_aidl_dms_server hal_aidl_dms_client:fd use;
+allow hal_aidl_dms_server hal_aidl_dms_service:service_manager { add find };
+
+binder_call(hal_aidl_dms_default, hal_audio_default)
+binder_call(hal_aidl_dms_default, platform_app)
+binder_use(hal_aidl_dms_server)
+get_prop(hal_aidl_dms_default, vendor_dolby_prop)
+hal_server_domain(hal_aidl_dms_default, hal_aidl_dms)
+init_daemon_domain(hal_aidl_dms_default)
+set_prop(hal_aidl_dms_default, vendor_dolby_prop)

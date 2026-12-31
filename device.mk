@@ -10,7 +10,7 @@ AB_OTA_UPDATER := true
 TARGET_QCOM_SOC := sm8250
 TARGET_QCOM_SOC_FAMILY := sm8250
 
-TARGET_AUDIO_EFFECT_HAL := legacy
+TARGET_AUDIO_EFFECT_HAL := none
 TARGET_AUDIO_HAL := mainline
 TARGET_AUDIO_MAINLINE_UCM_PROFILES := base
 TARGET_BLUETOOTH_HAL := custom
@@ -69,9 +69,32 @@ TARGET_BOOTANIMATION_HALF_RES := true
 TARGET_SCREEN_HEIGHT := 1600
 TARGET_SCREEN_WIDTH := 2560
 
-# Audio
 PRODUCT_PACKAGES += \
-    tinymix.vendor
+    displayconfig_default_j716f.xml
+
+# Audio & Dolby Atmos (DAX3)
+PRODUCT_PACKAGES += \
+    LenovoDolbyAtmos \
+    android.hardware.audio.effect.service-aidl.j716f \
+    android.hardware.media.c2@1.0.vendor \
+    android.hardware.media.c2@1.1.vendor \
+    android.hardware.media.c2@1.2.vendor \
+    audio_effects_config.j716f.xml \
+    libbundleaidl \
+    libcodec2_hidl@1.0.vendor \
+    libcodec2_hidl@1.1.vendor \
+    libcodec2_hidl@1.2.vendor \
+    libcodec2_soft_common.vendor \
+    libdownmixaidl \
+    libdynamicsprocessingaidl \
+    libhapticgeneratoraidl \
+    libloudnessenhanceraidl \
+    libpreprocessingaidl \
+    libreverbaidl \
+    libsfplugin_ccodec_utils.vendor \
+    libvisualizeraidl \
+    tinymix.vendor \
+    vendor.dolby.audio.effect-service
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/audio/ucm2/Qualcomm/sm8250/J716F-HiFi.conf:$(TARGET_COPY_OUT_VENDOR)/etc/alsa/ucm2/Qualcomm/sm8250/J716F-HiFi.conf \
@@ -117,11 +140,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/socinfo/,$(TARGET_COPY_OUT_VENDOR)/etc/hexagonrpcd-root/socinfo/)
 
-# Health
+# Health & Charging Control
 PRODUCT_PACKAGES += \
     android.hardware.health-service.j716f \
     android.hardware.health-service.j716f_recovery \
-    charger_res_images_vendor
+    charger_res_images_vendor \
+    vendor.lineage.health-service.default
 
 # Init
 PRODUCT_PACKAGES += \
@@ -161,6 +185,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
     frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
     frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
+    frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.freeform_window_management.xml \
     frameworks/native/data/etc/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml
 
 # Scoped Storage

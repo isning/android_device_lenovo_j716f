@@ -17,6 +17,7 @@ on late-fs
 
 on post-fs-data
     mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
+    mkdir /data/vendor/dolby 0770 media media
     mkdir /data/vendor/gf_data 0770 system system
     mkdir /data/vendor/wifi 0770 wifi wifi
     mkdir /data/vendor/wifi/hostapd 0770 wifi wifi
@@ -32,6 +33,10 @@ on early-boot
     chown system system /sys/class/backlight/ae94000.dsi.0/bl_power
     chmod 0664 /sys/class/backlight/ae94000.dsi.0/brightness
     chmod 0664 /sys/class/backlight/ae94000.dsi.0/bl_power
+
+    # Charging Control (hardware charge bypass)
+    chown system system /sys/class/power_supply/pm8150b-charger/charging_enabled
+    chmod 0664 /sys/class/power_supply/pm8150b-charger/charging_enabled
 
 on property:init.svc.vendor.dlkm_loader_mainline=stopped
     # QRTR, remoteproc, and speaker calibration
@@ -54,7 +59,7 @@ on boot
     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
     chmod 0660 /sys/class/rfkill/rfkill0/state
 
-    # Default brightness
+    # Default brightness (within 1..2047 normal SDR DC range)
     write /sys/class/backlight/ae94000.dsi.0/brightness 1350
 
 service vendor.j716f-cs35l41-cal /vendor/bin/init.j716f.cs35l41.sh

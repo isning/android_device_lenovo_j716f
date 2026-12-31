@@ -1,1 +1,1 @@
-require board=p11_pro_plus
+require board=J716F|j716f|p11_pro_plus|kona

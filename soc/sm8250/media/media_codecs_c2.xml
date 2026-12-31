@@ -79,4 +79,5 @@
             <Limit name="concurrent-instances" max="8" />
         </MediaCodec>
     </Encoders>
+    <Include href="media_codecs_dolby_audio.xml" />
 </MediaCodecs>

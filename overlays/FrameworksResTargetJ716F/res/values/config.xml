@@ -8,10 +8,13 @@
     <integer name="config_defaultRefreshRate">90</integer>
     <integer name="config_defaultPeakRefreshRate">90</integer>
 
+    <!-- Wide Color Gamut (Display P3 / sRGB) -->
+    <bool name="config_enableWcgMode">true</bool>
+
     <!-- Screen off animation -->
     <bool name="config_animateScreenLights">true</bool>
 
-    <!-- Automatic brightness -->
+    <!-- Automatic brightness (normal 0..255 maps to 0.0..0.5 SDR DC range; HBM 0.5..1.0 engages >= 10000 lux) -->
     <bool name="config_automatic_brightness_available">true</bool>
     <integer name="config_screenBrightnessSettingMinimum">8</integer>
     <integer name="config_screenBrightnessSettingDefault">102</integer>
@@ -81,6 +84,10 @@
     <!-- Navigation bar -->
     <bool name="config_showNavigationBar">true</bool>
 
-    <!-- Multi-display -->
+    <!-- Multi-display & Android 17 Desktop Windowing -->
     <bool name="config_supportsMultiDisplay">true</bool>
+    <bool name="config_freeformWindowManagement">true</bool>
+    <bool name="config_isDesktopModeSupported">true</bool>
+    <bool name="config_isDesktopModeDevOptionSupported">true</bool>
+    <bool name="config_canInternalDisplayHostDesktops">true</bool>
 </resources>

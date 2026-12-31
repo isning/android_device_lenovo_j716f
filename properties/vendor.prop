@@ -17,15 +17,23 @@ vendor.audio.mainline.fast_latency_ms=10
 vendor.bluetooth.soc=hastings
 
 # Camera & Media
+debug.c2.use_dmabufheaps=1
 ro.hardware.camera=libcamera
 ro.vendor.v4l2_codec2.encoder.supported.hevc=true
+vendor.audio.c2.preferred=true
+
+# Dolby Atmos (DAX3)
+ro.vendor.dolby.dap_bypassed_on_tiny_volume=0
+ro.vendor.dolby.dax.version=DAX3_3.7.0.8_r1
+vendor.audio.dolby.ds2.enabled=false
+vendor.audio.dolby.ds2.hardbypass=false
 
 # Graphics
 ro.hardware.egl=mesa
 ro.hardware.vulkan=freedreno
 ro.opengles.version=196610
-vendor.hwc.drm.scale_with_gpu=true
 vendor.hwc.drm.enable_hdcp_on_hotplug=false
+vendor.hwc.drm.scale_with_gpu=true
 
 # Remoteproc
 vendor.remoteproc.adsp.firmware=qcom/sm8250/LENOVO/J716F/adsp.mbn
