@@ -62,6 +62,7 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.j716f	u:object_r:hal_fingerprint_j716f_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.bluetooth-service\.lenovo		u:object_r:hal_bluetooth_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider-V3-sm8250-service	u:object_r:hal_camera_sm8250_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.composer\.hwc3-service\.lenovo	u:object_r:hal_graphics_composer_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.drm-service\.widevine(-rikers)?	u:object_r:hal_drm_widevine_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.health-service\.j716f			u:object_r:hal_health_default_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.dolby\.audio\.effect-service			u:object_r:hal_audio_default_exec:s0

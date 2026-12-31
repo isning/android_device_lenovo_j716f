@@ -8,8 +8,12 @@
     <integer name="config_defaultRefreshRate">90</integer>
     <integer name="config_defaultPeakRefreshRate">90</integer>
 
-    <!-- Wide Color Gamut (Display P3 / sRGB) -->
+    <!-- Wide Color Gamut (Display P3 / sRGB / Native) -->
     <bool name="config_enableWcgMode">true</bool>
+    <integer-array name="config_availableColorModes">
+        <item>0</item> <!-- COLOR_MODE_NATURAL -->
+        <item>2</item> <!-- COLOR_MODE_SATURATED -->
+    </integer-array>
 
     <!-- Screen off animation -->
     <bool name="config_animateScreenLights">true</bool>

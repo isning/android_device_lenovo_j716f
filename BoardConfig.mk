@@ -60,7 +60,6 @@ BOARD_KERNEL_CMDLINE := \
     androidboot.fstab_suffix=j716f \
     androidboot.hardware=j716f \
     androidboot.usbcontroller=a600000.usb \
-    androidboot.wificountrycode=CN \
     console=tty0 \
     pstore.kmsg_bytes=131072 \
     swiotlb=2048

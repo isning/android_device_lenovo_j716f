@@ -16,7 +16,7 @@ TARGET_AUDIO_MAINLINE_UCM_PROFILES := base
 TARGET_BLUETOOTH_HAL := custom
 TARGET_BOOT_HAL := qcom-caf-aidl
 TARGET_GRAPHICS := mesa
-TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
+TARGET_GRAPHICS_COMPOSER_HAL := custom
 TARGET_HAS_VIBRATOR := true
 TARGET_HEALTH_HAL := custom
 TARGET_LIGHT_HAL := lineage
@@ -70,6 +70,7 @@ TARGET_SCREEN_HEIGHT := 1600
 TARGET_SCREEN_WIDTH := 2560
 
 PRODUCT_PACKAGES += \
+    android.hardware.composer.hwc3-service.lenovo \
     displayconfig_default_j716f.xml \
     displayconfig_port_0_j716f.xml
 
