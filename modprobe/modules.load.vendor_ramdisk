@@ -18,6 +18,7 @@ pinctrl-spmi-mpp.ko
 qcom-rpmh-regulator.ko
 qcom_spmi-regulator.ko
 qcom_usb_vbus-regulator.ko
+qcom-refgen-regulator.ko
 rpmhpd.ko
 icc-bcm-voter.ko
 icc-rpmh.ko

@@ -8,3 +8,13 @@ ro.sf.lcd_density=320
 ro.surface_flinger.primary_display_orientation=ORIENTATION_0
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
 ro.surface_flinger.set_idle_timer_ms=2000
+
+# Memory Management (Android 17 native mmd: 3 GiB LZ4 ZRAM + ZSTD idle recompression)
+mmd.zram.enabled=true
+mmd.zram.size=3221225472
+mmd.zram.comp_algorithm=lz4
+mmd.zram.recompression.enabled=true
+mmd.zram.recompression.algorithm=zstd
+
+# Scoped Storage (AOSP MediaProvider FUSE kernel passthrough)
+persist.sys.fuse.passthrough.enable=true

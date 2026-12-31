@@ -59,11 +59,20 @@ on boot
     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
     chmod 0660 /sys/class/rfkill/rfkill0/state
 
+    # VM swap readahead tuning for low-latency ZRAM single-page fault-in
+    write /proc/sys/vm/page-cluster 0
+
     # GPU devfreq permissions for PowerHAL libperfmgr
     chown system system /sys/class/devfreq/3d00000.gpu/min_freq
     chown system system /sys/class/devfreq/3d00000.gpu/max_freq
     chmod 0664 /sys/class/devfreq/3d00000.gpu/min_freq
     chmod 0664 /sys/class/devfreq/3d00000.gpu/max_freq
+
+    # UFS devfreq permissions for PowerHAL libperfmgr
+    chown system system /sys/class/devfreq/1d84000.ufshc/min_freq
+    chown system system /sys/class/devfreq/1d84000.ufshc/max_freq
+    chmod 0664 /sys/class/devfreq/1d84000.ufshc/min_freq
+    chmod 0664 /sys/class/devfreq/1d84000.ufshc/max_freq
 
     # Default brightness (~177 nits linear SDR DC, matching screenBrightnessDefault=0.21)
     write /sys/class/backlight/ae94000.dsi.0/brightness 860
