@@ -14,6 +14,7 @@ vendor.audio.mainline.latency_ms=20
 vendor.audio.mainline.fast_latency_ms=10
 
 # Bluetooth
+bluetooth.device.default_name=Lenovo Xiaoxin Pad Pro 2021
 vendor.bluetooth.soc=hastings
 
 # Camera & Media
@@ -51,8 +52,9 @@ vendor.sensors.composite.device_orientation.enabled=true
 # Thermal
 vendor.thermal.config=thermal-j716f.json
 
-# USB Controller
+# USB
 vendor.usb.controller=a600000.usb
+vendor.usb.product_string=Lenovo Xiaoxin Pad Pro 2021
 
 # Vibrator
 vendor.vibrator.effect.click.duration_ms=35

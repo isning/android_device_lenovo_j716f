@@ -3,6 +3,12 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Device Form Factor (Lenovo Wi-Fi tablet identity for third-party app adaptation)
+ro.config.zui.devicetype=PAD
+ro.lenovo.device=tablet
+ro.lenovo.tablet=wifi
+ro.radio.noril=true
+
 # Display
 ro.sf.lcd_density=320
 ro.surface_flinger.primary_display_orientation=ORIENTATION_0
