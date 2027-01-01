@@ -11,6 +11,7 @@
     <bool name="config_wifiSaeUpgradeEnabled">true</bool>
     <bool name="config_wifi_connected_mac_randomization_supported">true</bool>
     <bool name="config_wifi_p2p_mac_randomization_supported">true</bool>
+    <bool name="config_wifiLinkLayerAllRadiosStatsAggregationEnabled">true</bool>
 
     <!-- Regulatory & dynamic country code (STA drives regdomain; avoid mid-session SoftAP restarts) -->
     <bool name="config_wifiDriverSupportedNl80211RegChangedEvent">true</bool>
@@ -19,11 +20,13 @@
     <bool name="config_wifiStaDynamicCountryCodeUpdateSupported">true</bool>
     <bool name="config_wifiUpdateCountryCodeFromScanResultGeneric">true</bool>
 
-    <!-- SoftAP capabilities (QCA6390 dual-MAC DBS / 5GHz SCC via HAL getUsableChannels) -->
+    <!-- SoftAP & Dual-MAC DBS STA + SoftAP concurrency -->
     <string name="config_wifiSoftap2gChannelList" translatable="false">1-11</string>
     <string name="config_wifiSoftap5gChannelList" translatable="false">36,40,44,48,149,153,157,161,165</string>
     <bool name="config_wifiSoftap24ghzSupported">true</bool>
     <bool name="config_wifiSoftap5ghzSupported">true</bool>
+    <bool name="config_wifiBridgedSoftApSupported">true</bool>
+    <bool name="config_wifiStaWithBridgedSoftApConcurrencySupported">true</bool>
     <bool name="config_wifiSoftapIeee80211axSupported">true</bool>
     <bool name="config_wifi_softap_acs_supported">false</bool>
     <bool name="config_wifi_softap_ieee80211ac_supported">true</bool>

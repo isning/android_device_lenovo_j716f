@@ -12,4 +12,7 @@
     <!-- Right-edge USB-C port location in ROTATION_0 -->
     <item name="physical_charger_port_location_normalized_x" type="dimen" format="float">1.0</item>
     <item name="physical_charger_port_location_normalized_y" type="dimen" format="float">0.5</item>
+
+    <!-- Status bar padding for 12dp OLED rounded corners -->
+    <dimen name="rounded_corner_content_padding">8dp</dimen>
 </resources>

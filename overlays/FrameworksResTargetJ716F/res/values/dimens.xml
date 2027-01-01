@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Physical OLED panel rounded corner radius (~24px @ 320dpi) -->
+    <dimen name="rounded_corner_radius">12dp</dimen>
+    <dimen name="rounded_corner_content_padding">8dp</dimen>
+</resources>

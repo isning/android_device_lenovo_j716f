@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- No physical notification/battery LED on TB-J716F -->
+    <integer name="config_deviceLightCapabilities">0</integer>
+
+    <!-- Backed by vendor.lineage.livedisplay-service.lenovo (DCC, ReadingMode) -->
+    <bool name="config_enableLiveDisplay">true</bool>
+</resources>

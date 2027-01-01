@@ -18,14 +18,28 @@
     <!-- Screen off animation -->
     <bool name="config_animateScreenLights">true</bool>
 
-    <!-- Automatic brightness (normal 0..255 maps to 0.0..0.5 SDR DC range; HBM 0.5..1.0 engages >= 10000 lux) -->
+    <!-- Automatic & Float brightness bounds aligned with display_port_0.xml -->
     <bool name="config_automatic_brightness_available">true</bool>
     <integer name="config_screenBrightnessSettingMinimum">2</integer>
     <integer name="config_screenBrightnessSettingDefault">107</integer>
     <integer name="config_screenBrightnessSettingMaximum">255</integer>
     <integer name="config_screenBrightnessDim">6</integer>
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.0044</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.21</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.02</item>
+    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.02</item>
     <integer name="config_autoBrightnessLightSensorRate">250</integer>
     <integer name="config_lightSensorWarmupTime">0</integer>
+
+    <!-- Ambient Display / Doze -->
+    <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAlwaysOnEnabled">false</bool>
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">false</bool>
+
+    <!-- No physical notification/charging breathing LED on TB-J716F PCB -->
+    <bool name="config_intrusiveNotificationLed">false</bool>
 
     <!-- Ambient lux thresholds -->
     <integer-array name="config_autoBrightnessLevels">
@@ -81,9 +95,18 @@
     <!-- Audio jack input event -->
     <bool name="config_useDevInputEventForAudioJack">true</bool>
 
-    <!-- Telephony -->
+    <!-- Wi-Fi-only tablet (no cellular/RIL) -->
     <bool name="config_voice_capable">false</bool>
     <bool name="config_sms_capable">false</bool>
+    <bool name="config_mobile_data_capable">false</bool>
+
+    <!-- Multi-user tablet support -->
+    <bool name="config_enableMultiUserUI">true</bool>
+    <integer name="config_multiuserMaximumUsers">4</integer>
+
+    <!-- Performance & Wireless Display -->
+    <bool name="config_sustainedPerformanceModeSupported">true</bool>
+    <bool name="config_wifiDisplaySupportsProtectedBuffers">true</bool>
 
     <!-- Navigation bar -->
     <bool name="config_showNavigationBar">true</bool>

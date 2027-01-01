@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Expose rear secondary 5MP ultra-wide camera (gc5035, Camera ID 2) -->
+    <bool name="config_enableAuxCameras">true</bool>
+</resources>
