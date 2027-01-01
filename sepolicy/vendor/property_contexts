@@ -13,3 +13,9 @@ vendor.sensors.				u:object_r:vendor_sensors_prop:s0
 
 # Vibrator
 vendor.vibrator.			u:object_r:vendor_j716f_vibrator_prop:s0
+
+# J716F HAL persistent properties (LiveDisplay, OemLock, Health, Dumpstate)
+persist.vendor.dumpstate.		u:object_r:vendor_j716f_hal_prop:s0
+persist.vendor.health.			u:object_r:vendor_j716f_hal_prop:s0
+persist.vendor.livedisplay.		u:object_r:vendor_j716f_hal_prop:s0
+persist.vendor.oem_unlock_allowed	u:object_r:vendor_j716f_hal_prop:s0

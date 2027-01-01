@@ -25,3 +25,10 @@ allow hal_camera_sm8250 video_device:dir r_dir_perms;
 r_dir_file(hal_camera_sm8250, vendor_configs_file)
 
 dontaudit cameraserver vendor_minigbm_prop:file r_file_perms;
+
+allow hal_camera_sm8250 sysfs_leds:dir r_dir_perms;
+allow hal_camera_sm8250 sysfs_leds:file rw_file_perms;
+allow hal_camera_sm8250 sysfs_leds:lnk_file r_file_perms;
+allow hal_camera_sm8250 vendor_sysfs_camera_flash:dir r_dir_perms;
+allow hal_camera_sm8250 vendor_sysfs_camera_flash:file rw_file_perms;
+allow hal_camera_sm8250 vendor_sysfs_camera_flash:lnk_file r_file_perms;

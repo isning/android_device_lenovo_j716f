@@ -38,6 +38,24 @@ on early-boot
     chown system system /sys/class/power_supply/pm8150b-charger/charging_enabled
     chmod 0664 /sys/class/power_supply/pm8150b-charger/charging_enabled
 
+    # USB Type-C DRP role switching
+    chown system system /sys/class/typec/port0/data_role
+    chown system system /sys/class/typec/port0/power_role
+    chown system system /sys/class/typec/port0/port_type
+    chmod 0664 /sys/class/typec/port0/data_role
+    chmod 0664 /sys/class/typec/port0/power_role
+    chmod 0664 /sys/class/typec/port0/port_type
+
+    # Rear Flash & Torch
+    chown system camera /sys/class/leds/white:flash/brightness
+    chown system camera /sys/class/leds/white:flash/flash_brightness
+    chown system camera /sys/class/leds/white:flash/flash_strobe
+    chown system camera /sys/class/leds/white:flash/flash_timeout
+    chmod 0664 /sys/class/leds/white:flash/brightness
+    chmod 0664 /sys/class/leds/white:flash/flash_brightness
+    chmod 0664 /sys/class/leds/white:flash/flash_strobe
+    chmod 0664 /sys/class/leds/white:flash/flash_timeout
+
 on property:init.svc.vendor.dlkm_loader_mainline=stopped
     # QRTR, remoteproc, and speaker calibration
     exec - root -- /vendor/bin/qrtr-cfg 1

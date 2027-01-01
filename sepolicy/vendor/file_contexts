@@ -50,6 +50,7 @@
 /data/vendor/mediadrm(/.*)?						u:object_r:mediadrm_vendor_data_file:s0
 
 /dev/goodix_fp								u:object_r:vendor_goodix_fp_device:s0
+/dev/reboot_escrow							u:object_r:rebootescrow_device:s0
 /dev/tee(priv)?[0-9]*							u:object_r:tee_device:s0
 
 # Firmware & persist
@@ -70,3 +71,10 @@
 /(vendor|system/vendor)/bin/hw/vendor\.dolby\.media\.c2-default-service-dax		u:object_r:mediacodec_exec:s0
 /(vendor|system/vendor)/bin/hexagonrpcd\.sm8250				u:object_r:vendor_hexagonrpcd_exec:s0
 /(vendor|system/vendor)/bin/init\.j716f\.cs35l41\.sh			u:object_r:vendor_j716f_cs35l41_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.dumpstate-service\.lenovo		u:object_r:hal_dumpstate_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.oemlock-service\.lenovo		u:object_r:hal_oemlock_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power\.stats-service\.lenovo		u:object_r:hal_power_stats_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.rebootescrow-service\.lenovo		u:object_r:hal_rebootescrow_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.usb-service\.lenovo			u:object_r:hal_usb_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.health-service\.j716f			u:object_r:hal_lineage_health_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay-service\.lenovo		u:object_r:hal_lineage_livedisplay_sysfs_exec:s0

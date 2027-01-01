@@ -37,3 +37,13 @@
 # Backlight
 /sys/class/backlight/ae94000.dsi.0   brightness      0664  system  system
 /sys/class/backlight/ae94000.dsi.0   max_brightness  0444  system  system
+
+# FRP & Warm-Reboot DRAM Escrow
+/dev/block/platform/soc@0/1d84000.ufshc/by-name/frp 0660 system system
+/dev/reboot_escrow          0660   system     system
+
+# Rear Dual-Channel Flash LED
+/sys/class/leds/white:flash          brightness        0664  system  camera
+/sys/class/leds/white:flash          flash_brightness  0664  system  camera
+/sys/class/leds/white:flash          flash_strobe      0664  system  camera
+/sys/class/leds/white:flash          flash_timeout     0664  system  camera

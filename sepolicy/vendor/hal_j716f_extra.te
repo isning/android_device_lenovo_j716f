@@ -1,0 +1,40 @@
+# IUsb V4 Type-C DRP HAL
+allow hal_usb_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow hal_usb_default sysfs:dir r_dir_perms;
+allow hal_usb_default sysfs:lnk_file r_file_perms;
+r_dir_file(hal_usb_default, sysfs_batteryinfo)
+allow hal_usb_default sysfs_typec:dir r_dir_perms;
+allow hal_usb_default sysfs_typec:file rw_file_perms;
+allow hal_usb_default sysfs_typec:lnk_file r_file_perms;
+
+# IOemLock V1 HAL
+set_prop(hal_oemlock_default, vendor_j716f_hal_prop)
+
+# IDumpstateDevice V1 HAL
+set_prop(hal_dumpstate_default, vendor_j716f_hal_prop)
+allow hal_dumpstate_default sysfs:dir r_dir_perms;
+allow hal_dumpstate_default sysfs:file r_file_perms;
+allow hal_dumpstate_default sysfs:lnk_file r_file_perms;
+r_dir_file(hal_dumpstate_default, sysfs_batteryinfo)
+r_dir_file(hal_dumpstate_default, sysfs_gpu)
+r_dir_file(hal_dumpstate_default, sysfs_net)
+r_dir_file(hal_dumpstate_default, sysfs_power)
+r_dir_file(hal_dumpstate_default, sysfs_typec)
+r_dir_file(hal_dumpstate_default, vendor_sysfs_backlight)
+r_dir_file(hal_dumpstate_default, vendor_sysfs_devfreq)
+r_dir_file(hal_dumpstate_default, vendor_sysfs_ufs_health)
+
+# IPowerStats V2 HAL
+allow hal_power_stats_default sysfs:dir r_dir_perms;
+allow hal_power_stats_default sysfs:file r_file_perms;
+allow hal_power_stats_default sysfs:lnk_file r_file_perms;
+r_dir_file(hal_power_stats_default, sysfs_batteryinfo)
+r_dir_file(hal_power_stats_default, sysfs_devices_system_cpu)
+r_dir_file(hal_power_stats_default, sysfs_gpu)
+r_dir_file(hal_power_stats_default, sysfs_power)
+r_dir_file(hal_power_stats_default, sysfs_suspend_stats)
+r_dir_file(hal_power_stats_default, vendor_sysfs_backlight)
+
+# LiveDisplay V1 HAL & HWC3 CTM integration
+set_prop(hal_lineage_livedisplay_sysfs, vendor_j716f_hal_prop)
+get_prop(hal_graphics_composer_default, vendor_j716f_hal_prop)

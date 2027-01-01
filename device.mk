@@ -26,6 +26,7 @@ TARGET_SENSORS_HAL := mainline
 TARGET_SUPPORTS_EXTERNAL_CAMERAS := true
 TARGET_SUPPORTS_SUSPEND := true
 TARGET_THERMAL_HAL := linaro-libpm
+TARGET_USB_HAL := custom
 TARGET_USES_TIMEKEEP := true
 TARGET_VIBRATOR_HAL := mainline
 
@@ -147,7 +148,7 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.j716f \
     android.hardware.health-service.j716f_recovery \
     charger_res_images_vendor \
-    vendor.lineage.health-service.default
+    vendor.lineage.health-service.j716f
 
 # Init
 PRODUCT_PACKAGES += \
@@ -165,16 +166,33 @@ PRODUCT_PACKAGES += \
     Vendor_04f3_Product_3164.idc \
     Vendor_17ef_Product_610b.idc
 
+# Additional Platform & Lineage AIDL HALs
+PRODUCT_PACKAGES += \
+    android.hardware.dumpstate-service.lenovo \
+    android.hardware.oemlock-service.lenovo \
+    android.hardware.power.stats-service.lenovo \
+    android.hardware.rebootescrow-service.lenovo \
+    android.hardware.usb-service.lenovo \
+    vendor.lineage.livedisplay-service.lenovo
+
 # Overlays
 PRODUCT_PACKAGES += \
+    ApertureResTargetJ716F \
     FrameworksResTargetJ716F \
+    LineageSDKResTargetJ716F \
+    SettingsProviderResTargetJ716F \
     SettingsResTargetJ716F \
     SystemUIResTargetJ716F \
     WifiResTargetJ716F
 
 # Permissions
 PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml \
     frameworks/native/data/etc/android.hardware.camera.autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.autofocus.xml \
+    frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml \
+    frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml \
+    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml \
+    frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
     frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
     frameworks/native/data/etc/android.hardware.camera.full.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.full.xml \
     frameworks/native/data/etc/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml \

@@ -50,3 +50,6 @@ genfscon sysfs /devices/platform/soc@0/8c0000.geniqup/884000.i2c/i2c-15/15-0025/
 genfscon sysfs /devices/platform/soc@0/9c0000.geniqup/984000.i2c/i2c-1/1-0060/wakeup								u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/9c0000.geniqup/990000.i2c/i2c-4/4-0061/wakeup								u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/9c0000.geniqup/998000.serial/wakeup									u:object_r:sysfs_wakeup:s0
+
+# Rear Flash LED
+genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300/leds	u:object_r:sysfs_leds:s0

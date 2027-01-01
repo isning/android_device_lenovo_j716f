@@ -124,12 +124,14 @@ snd-soc-sm8250.ko
 venus-core.ko
 venus-dec.ko
 venus-enc.ko
+v4l2-flash-led-class.ko
+leds-qcom-flash.ko
 qcom-camss.ko
 ov13b10.ko
 s5k4h7.ko
 v4l2-cci.ko
 gc5035.ko
-dw9714.ko
+dw9768.ko
 regmap-i3c.ko
 camcc-sm8250.ko
 lpass-gfm-sm8250.ko
@@ -200,3 +202,4 @@ q6routing.ko
 q6asm-dai.ko
 q6prm.ko
 q6prm-clocks.ko
+reboot_escrow_ram.ko
