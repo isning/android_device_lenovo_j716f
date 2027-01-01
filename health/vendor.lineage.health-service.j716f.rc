@@ -1,0 +1,4 @@
+service vendor.lineage-health-j716f /vendor/bin/hw/vendor.lineage.health-service.j716f
+    class hal
+    user system
+    group system

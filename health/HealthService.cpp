@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <memory>
+#include <mutex>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -16,6 +17,7 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 #include <android-base/strings.h>
 #include <android/binder_interface_utils.h>
 #include <health-impl/Health.h>
@@ -36,6 +38,7 @@ using aidl::android::hardware::health::BatteryChargingState;
 using aidl::android::hardware::health::BatteryHealth;
 using aidl::android::hardware::health::BatteryHealthData;
 using aidl::android::hardware::health::BatteryPartStatus;
+using aidl::android::hardware::health::BatteryStatus;
 using aidl::android::hardware::health::DiskStats;
 using aidl::android::hardware::health::HalHealthLoop;
 using aidl::android::hardware::health::Health;
@@ -55,8 +58,12 @@ constexpr const char* kBq27541ChargeNow = "/sys/class/power_supply/bq27541-0/cha
 constexpr const char* kBq27541ChargeFull = "/sys/class/power_supply/bq27541-0/charge_full";
 constexpr const char* kBq27541ChargeFullDesign =
         "/sys/class/power_supply/bq27541-0/charge_full_design";
+constexpr const char* kBq27541Capacity = "/sys/class/power_supply/bq27541-0/capacity";
 constexpr const char* kBq27541Present = "/sys/class/power_supply/bq27541-0/present";
 constexpr const char* kBq27541Manufacturer = "/sys/class/power_supply/bq27541-0/manufacturer";
+constexpr const char* kChargingEnabledPath =
+        "/sys/class/power_supply/pm8150b-charger/charging_enabled";
+constexpr const char* kChargingPolicyProp = "persist.vendor.health.charging_policy";
 
 constexpr const char* kUfsBaseDir = "/sys/devices/platform/soc@0/1d84000.ufshc";
 constexpr const char* kUfsEolInfo =
@@ -76,6 +83,9 @@ constexpr const char* kUfsProductRevision =
 constexpr const char* kUfsBlockStatDirect =
         "/sys/devices/platform/soc@0/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/stat";
 constexpr const char* kUfsBlockStatFallback = "/sys/block/sda/stat";
+
+constexpr int32_t kLongLifeStopSoc = 80;
+constexpr int32_t kLongLifeResumeSoc = 75;
 
 bool ReadTrimmed(const char* path, std::string* out) {
     std::string raw;
@@ -130,23 +140,60 @@ std::string FormatUfsVersion() {
     return out;
 }
 
+bool IsValidChargingPolicy(BatteryChargingPolicy policy) {
+    switch (policy) {
+        case BatteryChargingPolicy::DEFAULT:
+        case BatteryChargingPolicy::LONG_LIFE:
+        case BatteryChargingPolicy::ADAPTIVE:
+            return true;
+        default:
+            // Also accept FORCE_FULL_CHARGE (4) in V5+
+            return static_cast<int32_t>(policy) == 4;
+    }
+}
+
 class J716fHealth final : public Health {
   public:
     J716fHealth(std::string_view instance_name, std::unique_ptr<healthd_config>&& config)
-        : Health(instance_name, std::move(config)) {}
+        : Health(instance_name, std::move(config)) {
+#ifndef __ANDROID_RECOVERY__
+        int32_t saved = android::base::GetIntProperty<int32_t>(
+                kChargingPolicyProp, static_cast<int32_t>(BatteryChargingPolicy::DEFAULT));
+        auto candidate = static_cast<BatteryChargingPolicy>(saved);
+        if (IsValidChargingPolicy(candidate)) {
+            charging_policy_ = candidate;
+        }
+#endif
+    }
 
     static std::unique_ptr<healthd_config> CreateConfig() {
         auto config = std::make_unique<healthd_config>();
         ::android::hardware::health::InitHealthdConfig(config.get());
-        // TI BQ27541-G1 reports remaining coulomb charge in charge_now (uAh).
         config->batteryChargeCounterPath = ::android::String8(kBq27541ChargeNow);
         (void)kBq27541Dir;
         (void)kUfsBaseDir;
         return config;
     }
 
+    ndk::ScopedAStatus setChargingPolicy(BatteryChargingPolicy in_value) override {
+        if (!IsValidChargingPolicy(in_value)) {
+            return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+        }
+        {
+            std::lock_guard<std::mutex> lk(policy_mutex_);
+            charging_policy_ = in_value;
+#ifndef __ANDROID_RECOVERY__
+            android::base::SetProperty(kChargingPolicyProp,
+                                       std::to_string(static_cast<int32_t>(in_value)));
+#endif
+            ApplyChargingPolicyLocked(ReadCurrentSoc());
+        }
+        return update();
+    }
+
     ndk::ScopedAStatus getChargingPolicy(BatteryChargingPolicy* out) override {
-        *out = BatteryChargingPolicy::DEFAULT;
+        std::lock_guard<std::mutex> lk(policy_mutex_);
+        *out = charging_policy_;
         return ndk::ScopedAStatus::ok();
     }
 
@@ -155,7 +202,6 @@ class J716fHealth final : public Health {
         out->batteryManufacturingDateSeconds = 0;
         out->batteryFirstUsageSeconds = 0;
         out->batterySerialNumber = std::nullopt;
-        // BQ27541-G1 has no pack-replacement authentication; report UNSUPPORTED honestly.
         out->batteryPartStatus = BatteryPartStatus::UNSUPPORTED;
 
         std::string manufacturer;
@@ -236,7 +282,16 @@ class J716fHealth final : public Health {
 
   protected:
     void UpdateHealthInfo(HealthInfo* info) override {
-        info->chargingPolicy = BatteryChargingPolicy::DEFAULT;
+        BatteryChargingPolicy policy;
+        bool capped = false;
+        {
+            std::lock_guard<std::mutex> lk(policy_mutex_);
+            ApplyChargingPolicyLocked(info->batteryLevel);
+            policy = charging_policy_;
+            capped = long_life_bypass_active_;
+        }
+
+        info->chargingPolicy = policy;
         switch (info->batteryHealth) {
             case BatteryHealth::COLD:
                 info->chargingState = BatteryChargingState::TOO_COLD;
@@ -245,7 +300,17 @@ class J716fHealth final : public Health {
                 info->chargingState = BatteryChargingState::TOO_HOT;
                 break;
             default:
-                info->chargingState = BatteryChargingState::NORMAL;
+                if (policy == BatteryChargingPolicy::LONG_LIFE) {
+                    info->chargingState = BatteryChargingState::LONG_LIFE;
+                    if (capped && (info->chargerAcOnline || info->chargerUsbOnline ||
+                                   info->chargerWirelessOnline)) {
+                        info->batteryStatus = BatteryStatus::FULL;
+                    }
+                } else if (policy == BatteryChargingPolicy::ADAPTIVE) {
+                    info->chargingState = BatteryChargingState::ADAPTIVE;
+                } else {
+                    info->chargingState = BatteryChargingState::NORMAL;
+                }
                 break;
         }
 
@@ -254,6 +319,40 @@ class J716fHealth final : public Health {
             info->batteryHealthData = std::move(bhd);
         }
     }
+
+  private:
+    static int32_t ReadCurrentSoc() {
+        int64_t soc = 50;
+        if (ReadInt64AutoBase(kBq27541Capacity, &soc)) {
+            return static_cast<int32_t>(std::clamp<int64_t>(soc, 0, 100));
+        }
+        return 50;
+    }
+
+    void ApplyChargingPolicyLocked(int32_t soc) {
+        if (::access(kChargingEnabledPath, W_OK) != 0) {
+            return;
+        }
+        if (charging_policy_ == BatteryChargingPolicy::LONG_LIFE) {
+            if (!long_life_bypass_active_ && soc >= kLongLifeStopSoc) {
+                if (android::base::WriteStringToFile("0", kChargingEnabledPath)) {
+                    long_life_bypass_active_ = true;
+                }
+            } else if (long_life_bypass_active_ && soc <= kLongLifeResumeSoc) {
+                if (android::base::WriteStringToFile("1", kChargingEnabledPath)) {
+                    long_life_bypass_active_ = false;
+                }
+            }
+        } else if (long_life_bypass_active_) {
+            if (android::base::WriteStringToFile("1", kChargingEnabledPath)) {
+                long_life_bypass_active_ = false;
+            }
+        }
+    }
+
+    std::mutex policy_mutex_;
+    BatteryChargingPolicy charging_policy_ = BatteryChargingPolicy::DEFAULT;
+    bool long_life_bypass_active_ = false;
 };
 
 }  // namespace

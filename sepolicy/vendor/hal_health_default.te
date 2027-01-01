@@ -1,3 +1,7 @@
 r_dir_file({ hal_health_default charger_vendor }, sysfs_devices_block)
 r_dir_file({ hal_health_default charger_vendor }, vendor_sysfs_ufs_health)
 allow { hal_health_default charger_vendor } sysfs:lnk_file r_file_perms;
+
+allow hal_health_default sysfs_batteryinfo:dir r_dir_perms;
+allow hal_health_default sysfs_batteryinfo:file rw_file_perms;
+set_prop(hal_health_default, vendor_j716f_hal_prop)
