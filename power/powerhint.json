@@ -427,7 +427,7 @@
             "UclampMin_Init": 120,
             "UclampMin_High": 512,
             "UclampMin_Low": 0,
-            "ReportingRateLimitNs": 83333330,
+            "ReportingRateLimitNs": 8333333,
             "TargetTimeFactor": 1.0,
             "StaleTimeFactor": 10.0
         }

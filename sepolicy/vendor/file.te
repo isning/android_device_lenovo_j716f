@@ -1,5 +1,6 @@
 type vendor_dolby_data_file, data_file_type, file_type;
 type vendor_gf_data_file, file_type, data_file_type;
+type vendor_sysfs_devfreq, fs_type, sysfs_type;
 type vendor_sysfs_ufs_health, fs_type, sysfs_type;
 
 # Legacy stock QTI xattr aliases on read-only UFS /mnt/vendor/persist

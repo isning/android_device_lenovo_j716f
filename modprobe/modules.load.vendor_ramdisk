@@ -27,6 +27,7 @@ icc-clk.ko
 clk-qcom.ko
 clk-rpmh.ko
 gcc-sm8250.ko
+phy-qcom-qmp-pcie.ko
 dispcc-sm8250.ko
 gpucc-sm8250.ko
 icc-osm-l3.ko
@@ -57,5 +58,4 @@ dwc3-qcom-j716f.ko
 phy-qcom-qmp-combo.ko
 phy-qcom-snps-femto-v2.ko
 phy-qcom-qusb2.ko
-phy-qcom-qmp-pcie.ko
 phy-qcom-qmp-usbc.ko

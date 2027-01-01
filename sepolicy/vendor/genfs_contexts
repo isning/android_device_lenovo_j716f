@@ -22,6 +22,7 @@ genfscon sysfs /devices/platform/soc@0/a600000.usb												u:object_r:sysfs_u
 
 # Wi-Fi & UFS
 genfscon sysfs /devices/platform/soc@0/1c00000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/net							u:object_r:sysfs_net:s0
+genfscon sysfs /devices/platform/soc@0/1d84000.ufshc/devfreq											u:object_r:vendor_sysfs_devfreq:s0
 genfscon sysfs /devices/platform/soc@0/1d84000.ufshc/health_descriptor										u:object_r:vendor_sysfs_ufs_health:s0
 genfscon sysfs /devices/platform/soc@0/1d84000.ufshc/string_descriptors										u:object_r:vendor_sysfs_ufs_health:s0
 genfscon sysfs /devices/platform/soc@0/1d84000.ufshc/device_descriptor										u:object_r:vendor_sysfs_ufs_health:s0
@@ -46,3 +47,6 @@ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmi
 genfscon sysfs /devices/platform/soc@0/9c0000.geniqup/98c000.i2c/i2c-3/3-0055/power_supply/bq27541-0/wakeup					u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/8c0000.geniqup/884000.i2c/i2c-15/15-0010/power_supply/smb1390-charger/wakeup				u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc@0/8c0000.geniqup/884000.i2c/i2c-15/15-0025/power_supply/hl6111r-wireless/wakeup				u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/9c0000.geniqup/984000.i2c/i2c-1/1-0060/wakeup								u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/9c0000.geniqup/990000.i2c/i2c-4/4-0061/wakeup								u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@0/9c0000.geniqup/998000.serial/wakeup									u:object_r:sysfs_wakeup:s0

@@ -59,8 +59,11 @@ on boot
     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
     chmod 0660 /sys/class/rfkill/rfkill0/state
 
-    # VM swap readahead tuning for low-latency ZRAM single-page fault-in
+    # VM, MGLRU working-set protection, and TCP BBR tuning
     write /proc/sys/vm/page-cluster 0
+    write /sys/kernel/mm/lru_gen/enabled 0x0007
+    write /sys/kernel/mm/lru_gen/min_ttl_ms 1000
+    write /proc/sys/net/ipv4/tcp_congestion_control bbr
 
     # GPU devfreq permissions for PowerHAL libperfmgr
     chown system system /sys/class/devfreq/3d00000.gpu/min_freq
@@ -76,6 +79,10 @@ on boot
 
     # Default brightness (~177 nits linear SDR DC, matching screenBrightnessDefault=0.21)
     write /sys/class/backlight/ae94000.dsi.0/brightness 860
+
+on property:sys.boot_completed=1
+    # Converge UFS readahead after sequential boot I/O to avoid 8x random read amplification
+    write /sys/block/sda/queue/read_ahead_kb 128
 
 service vendor.j716f-cs35l41-cal /vendor/bin/init.j716f.cs35l41.sh
     class late_start

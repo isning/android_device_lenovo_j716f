@@ -8,13 +8,23 @@ ro.sf.lcd_density=320
 ro.surface_flinger.primary_display_orientation=ORIENTATION_0
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
 ro.surface_flinger.set_idle_timer_ms=2000
+ro.surface_flinger.game_default_frame_rate_override=90
 
-# Memory Management (Android 17 native mmd: 3 GiB LZ4 ZRAM + ZSTD idle recompression)
+# Memory Management (Android 17 native mmd: 3 GiB LZ4 ZRAM + ZSTD recompression + 1 GiB direct-IO writeback)
 mmd.zram.enabled=true
 mmd.zram.size=3221225472
 mmd.zram.comp_algorithm=lz4
 mmd.zram.recompression.enabled=true
 mmd.zram.recompression.algorithm=zstd
+mmd.zram.writeback.enabled=true
+mmd.zram.writeback.device_size=1073741824
+mmd.zram.writeback.min_free_space_mib=1536
+mmd.zram.writeback.idle.enabled=true
+mmd.zram.writeback.huge_idle.enabled=true
+mmd.zram.writeback.limit.enabled=true
+mmd.zram.writeback.max_bytes_per_day=25769803776
+mmd.zram.writeback.use_nr_tags_prop=true
+mmd.zram.writeback.nr_tags=62
 
 # Scoped Storage (AOSP MediaProvider FUSE kernel passthrough)
 persist.sys.fuse.passthrough.enable=true
